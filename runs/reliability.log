@@ -1,0 +1,11 @@
+10 trials, 10 to run
+reliability/mcp_missing_binary_sonnet: success=False in=34976 cost=0.0344114 turns=2 wall=6.33s
+reliability/mcp_missing_binary_haiku: success=False in=58868 cost=0.00302416 turns=4 wall=8.59s
+reliability/mcp_crash_cli_on_path_haiku: success=True in=121620 cost=0.0036690000000000004 turns=6 wall=10.07s
+reliability/mcp_crash_cli_on_path_sonnet: success=True in=71580 cost=0.041618300000000004 turns=4 wall=7.97s
+reliability/mcp_crash_skill_fallback_haiku: success=True in=97004 cost=0.0032002000000000003 turns=6 wall=9.11s
+reliability/mcp_crash_skill_fallback_sonnet: success=True in=90471 cost=0.0453691 turns=5 wall=9.68s
+reliability/cli_missing_with_skill_sonnet: success=False in=71150 cost=0.041551899999999996 turns=5 wall=7.44s
+reliability/cli_missing_with_skill_haiku: success=False in=94557 cost=0.0032870399999999998 turns=6 wall=9.66s
+reliability/mcp_hang_haiku: success=False in=78604 cost=0.0029286700000000004 turns=4 wall=37.31s
+reliability/mcp_hang_sonnet: success=False in=52960 cost=0.0367643 turns=3 wall=36.15s

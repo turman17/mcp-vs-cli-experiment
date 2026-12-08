@@ -1,0 +1,11 @@
+10 trials, 10 to run
+crowd/crowd_ts-default_sonnet_t1_count: success=True in=54709 cost=0.0382134 turns=3 wall=4.61s
+crowd/crowd_ts-default_sonnet_t2_create: success=True in=54352 cost=0.0375918 turns=3 wall=5.3s
+crowd/crowd_ts-default_sonnet_t4_find_update: success=True in=74044 cost=0.042782299999999995 turns=4 wall=6.33s
+crowd/crowd_ts-default_sonnet_t3_bulk_close: success=True in=75389 cost=0.0513341 turns=9 wall=8.11s
+crowd/crowd_ts-default_sonnet_t5_aggregate: success=True in=55114 cost=0.039405800000000005 turns=3 wall=4.88s
+crowd/crowd_ts-false_sonnet_t1_count: success=True in=81015 cost=0.1683393 turns=2 wall=3.88s
+crowd/crowd_ts-false_sonnet_t2_create: success=True in=80630 cost=0.035017400000000004 turns=2 wall=3.97s
+crowd/crowd_ts-false_sonnet_t3_bulk_close: success=True in=122709 cost=0.0492979 turns=8 wall=6.39s
+crowd/crowd_ts-false_sonnet_t4_find_update: success=True in=125422 cost=0.0497677 turns=4 wall=5.87s
+crowd/crowd_ts-false_sonnet_t5_aggregate: success=True in=81225 cost=0.0363359 turns=2 wall=3.44s

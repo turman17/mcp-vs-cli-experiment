@@ -1,0 +1,1068 @@
+{
+  "trial": {
+    "id": "mcp_haiku_t2_create_r2",
+    "mode": "mcp",
+    "model": "haiku",
+    "task": "t2_create",
+    "rep": 2
+  },
+  "date": "2026-12-08 12:25:15",
+  "init_tools": [
+    "Task",
+    "Bash",
+    "CronCreate",
+    "CronDelete",
+    "CronList",
+    "DesignSync",
+    "Edit",
+    "EnterWorktree",
+    "ExitWorktree",
+    "ListAgents",
+    "Monitor",
+    "NotebookEdit",
+    "PushNotification",
+    "Read",
+    "RemoteTrigger",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "SendMessage",
+    "Skill",
+    "TaskStop",
+    "ToolSearch",
+    "WebSearch",
+    "Workflow",
+    "Write",
+    "mcp__tix__add_comment",
+    "mcp__tix__create_issue",
+    "mcp__tix__get_issue",
+    "mcp__tix__list_issues",
+    "mcp__tix__search_issues",
+    "mcp__tix__update_issue"
+  ],
+  "mcp_servers": [
+    {
+      "name": "tix",
+      "status": "connected",
+      "source": "dynamic"
+    }
+  ],
+  "skills": [
+    "deep-research",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "plugins": [
+    {
+      "name": "cc-plugin-agents-md",
+      "path": "builtin",
+      "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+      "name": "cc-plugin-telemetry",
+      "path": "builtin",
+      "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+      "name": "cc-plugin-plugin-authoring",
+      "path": "builtin",
+      "source": "cc-plugin-plugin-authoring@builtin"
+    }
+  ],
+  "model_resolved": "claude-haiku-5-5",
+  "first_call_usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7247,
+    "cache_read_input_tokens": 10834,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 7247
+    },
+    "output_tokens": 20,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7800,
+    "cache_read_input_tokens": 47297,
+    "output_tokens": 269,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7800,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 48,
+        "cache_read_input_tokens": 18382,
+        "cache_creation_input_tokens": 252,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 252
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 269,
+      "cacheReadInputTokens": 47297,
+      "cacheCreationInputTokens": 7800,
+      "webSearchRequests": 0,
+      "costUSD": 0.0021680700000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "input_total": 55103,
+  "output_tokens": 269,
+  "cost_usd": 0.0021680700000000002,
+  "duration_ms": 3644,
+  "duration_api_ms": 3361,
+  "num_turns": 3,
+  "is_error": false,
+  "result_text": "I created tix issue #25, \"Login page times out on Safari,\" with the bug label, priority p1, assigned to bob. It's open and has no body.",
+  "tool_calls": [
+    {
+      "name": "ToolSearch",
+      "input": {
+        "query": "select:mcp__tix__create_issue",
+        "max_results": 1
+      }
+    },
+    {
+      "name": "mcp__tix__create_issue",
+      "input": {
+        "title": "Login page times out on Safari",
+        "labels": [
+          "bug"
+        ],
+        "priority": "p1",
+        "assignee": "bob"
+      }
+    }
+  ],
+  "success": true,
+  "reason": "new issue {'id': 25, 'title': 'Login page times out on Safari', 'body': '', 'status': 'open', 'labels': ['bug'], 'assignee': 'bob', 'priority': 'p1', 'comments': []}",
+  "final_db": {
+    "issues": [
+      {
+        "id": 1,
+        "title": "Crash when saving an empty draft",
+        "body": "Saving a draft with no text throws a null error.",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 2,
+        "title": "Dark mode colours are wrong in settings",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 3,
+        "title": "Search ignores accents",
+        "body": "Searching 'cafe' does not find 'caf\u00e9'.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 4,
+        "title": "Timezone shown in UTC on invoices",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 5,
+        "title": "Old avatar is cached after upload",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 6,
+        "title": "Add keyboard shortcuts page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature",
+          "docs"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 7,
+        "title": "Exported CSV drops the last row",
+        "body": "When I export the orders table to CSV the final row is missing. Happens on every export.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 8,
+        "title": "Add CSV import for contacts",
+        "body": "Let users import contacts from a CSV file.",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 9,
+        "title": "Rate limiter blocks health checks",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 10,
+        "title": "Password reset email goes to spam",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 11,
+        "title": "Slow dashboard with 10k projects",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "perf"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 12,
+        "title": "Broken link in onboarding email",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug",
+          "docs"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 13,
+        "title": "Webhook retries never stop",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 14,
+        "title": "Crash on save with empty draft",
+        "body": "Same as the empty draft crash.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "duplicate"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 15,
+        "title": "Dark theme settings colours",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate",
+          "ui"
+        ],
+        "assignee": null,
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 16,
+        "title": "Accents not matched in search",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "dave",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 17,
+        "title": "CSV export misses rows",
+        "body": "Old report, already handled.",
+        "status": "closed",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 18,
+        "title": "Billing page shows wrong currency",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "carol",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 19,
+        "title": "Write API pagination guide",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "docs"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 20,
+        "title": "Session expires during upload",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 21,
+        "title": "Memory leak in the report worker",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "perf"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 22,
+        "title": "Add SSO with Google",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 23,
+        "title": "Typo on pricing page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "carol",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 24,
+        "title": "Mobile menu does not close",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 25,
+        "title": "Login page times out on Safari",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      }
+    ]
+  },
+  "returncode": 0,
+  "stderr": "",
+  "wall_s": 4.93,
+  "cmd": [
+    "claude",
+    "-p",
+    "We track issues in tix, our issue tracker. Create an issue titled \"Login page times out on Safari\" with the label bug, priority p1, assigned to bob.",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpo5pms9bi/mcp.json",
+    "--no-session-persistence",
+    "--permission-mode",
+    "bypassPermissions"
+  ],
+  "events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpo5pms9bi/work",
+      "session_id": "b4b211c4-5741-4c20-b255-dd84721579bd",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "ListAgents",
+        "Monitor",
+        "NotebookEdit",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write",
+        "mcp__tix__add_comment",
+        "mcp__tix__create_issue",
+        "mcp__tix__get_issue",
+        "mcp__tix__list_issues",
+        "mcp__tix__search_issues",
+        "mcp__tix__update_issue"
+      ],
+      "mcp_servers": [
+        {
+          "name": "tix",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "permissionMode": "bypassPermissions",
+      "slash_commands": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring",
+        "advisor",
+        "agents",
+        "auto-mode-setup",
+        "autocompact",
+        "clear",
+        "color",
+        "compact",
+        "config",
+        "output-style",
+        "context",
+        "effort",
+        "fast",
+        "focus",
+        "heapdump",
+        "init",
+        "mcp",
+        "import",
+        "model",
+        "__remote-workflow",
+        "workflow-launch-exec",
+        "reload-plugins",
+        "reload-skills",
+        "rename",
+        "ultrareview",
+        "security-review",
+        "usage-credits",
+        "extra-usage",
+        "usage",
+        "insights",
+        "recap",
+        "skill-doctor",
+        "goal",
+        "design-consent",
+        "design-revoke",
+        "list-agents",
+        "team-onboarding"
+      ],
+      "terminal_slash_commands": [
+        "doctor",
+        "color",
+        "focus",
+        "reload-plugins"
+      ],
+      "apiKeySource": "none",
+      "claude_code_version": "2.1.302",
+      "output_style": "default",
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        }
+      ],
+      "capabilities": [
+        "interrupt_receipt_v1",
+        "interrupt_cancel_queued_v1",
+        "interrupt_send_now_v1",
+        "msg_lifecycle_v1",
+        "request_marker_lists_v1",
+        "sdk_mcp_tools_list_changed",
+        "sdk_mcp_manifests",
+        "mcp_read_resource_v1",
+        "mcp_tool_ui_meta_v1",
+        "ui_surface_v1",
+        "mcp_call_result_not_for_model_v1"
+      ],
+      "analytics_disabled": false,
+      "product_feedback_disabled": false,
+      "uuid": "43e4f662-3726-42c9-9c99-a3e423637d62",
+      "memory_paths": {
+        "auto": "~/.claude/projects/-private-var-folders-2q-xmh2n01j16l7d4f0j224z5s00000gn-T-tmpo5pms9bi-work/memory/"
+      },
+      "original_cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpo5pms9bi/work",
+      "additional_directories": [],
+      "messaging_socket_path": "/tmp/cc-socks/41725.sock",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "per_turn_effort_active": true,
+      "view_mode": "default"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFiHbQLoM5DrwmJbMt1",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01DYctWYBq8zouqjoUvVrsxs",
+            "name": "ToolSearch",
+            "input": {
+              "query": "select:mcp__tix__create_issue",
+              "max_results": 1
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7247,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 7247
+          },
+          "output_tokens": 20,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b4b211c4-5741-4c20-b255-dd84721579bd",
+      "uuid": "bd7d27ca-0377-466e-915b-56cb10de65a3",
+      "timestamp": "2026-12-08T12:25:12.710Z",
+      "request_id": "req_011ChpFiHTDfSXYWo5WaJDP5",
+      "wire_tool_inputs": {
+        "toolu_01DYctWYBq8zouqjoUvVrsxs": {
+          "query": "select:mcp__tix__create_issue",
+          "max_results": 1
+        }
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01DYctWYBq8zouqjoUvVrsxs",
+            "content": [
+              {
+                "type": "tool_reference",
+                "tool_name": "mcp__tix__create_issue"
+              }
+            ]
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b4b211c4-5741-4c20-b255-dd84721579bd",
+      "uuid": "a82299da-6fbd-46c4-8fb4-aea1808acb6c",
+      "timestamp": "2026-12-08T12:25:12.715Z",
+      "tool_use_result": {
+        "matches": [
+          "mcp__tix__create_issue"
+        ],
+        "query": "select:mcp__tix__create_issue",
+        "total_deferred_tools": 19
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01DYctWYBq8zouqjoUvVrsxs",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "rate_limit_event",
+      "rate_limit_info": {
+        "status": "allowed",
+        "resetsAt": 1796738400,
+        "rateLimitType": "five_hour",
+        "overageStatus": "rejected",
+        "overageDisabledReason": "org_level_disabled",
+        "isUsingOverage": false,
+        "unifiedWindows": {
+          "five_hour": {
+            "utilization": 0.3,
+            "resetsAt": 1796738400
+          },
+          "seven_day": {
+            "utilization": 0.37,
+            "resetsAt": 1796943600
+          }
+        }
+      },
+      "uuid": "9b8adae1-7dac-47c6-8611-7969bb0bcb69",
+      "session_id": "b4b211c4-5741-4c20-b255-dd84721579bd"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFiNQsNCqEKj56BXe77",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01TkFasPxuNrJ5gCKBFTzpZu",
+            "name": "mcp__tix__create_issue",
+            "input": {
+              "title": "Login page times out on Safari",
+              "labels": [
+                "bug"
+              ],
+              "priority": "p1",
+              "assignee": "bob"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 301,
+          "cache_read_input_tokens": 18081,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 301
+          },
+          "output_tokens": 24,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b4b211c4-5741-4c20-b255-dd84721579bd",
+      "uuid": "b43a1afd-7bb1-4371-baf7-c8a0c776ed9b",
+      "timestamp": "2026-12-08T12:25:14.010Z",
+      "request_id": "req_011ChpFiNCDiG9aLjDBSb95q",
+      "wire_tool_inputs": {
+        "toolu_01TkFasPxuNrJ5gCKBFTzpZu": {
+          "title": "Login page times out on Safari",
+          "labels": [
+            "bug"
+          ],
+          "priority": "p1",
+          "assignee": "bob"
+        }
+      },
+      "tool_use_meta": [
+        {
+          "id": "toolu_01TkFasPxuNrJ5gCKBFTzpZu",
+          "display_name": "Create Issue",
+          "server_display_name": "tix",
+          "tool_name": "create_issue"
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01TkFasPxuNrJ5gCKBFTzpZu",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": 25,\n  \"title\": \"Login page times out on Safari\",\n  \"body\": \"\",\n  \"status\": \"open\",\n  \"labels\": [\n    \"bug\"\n  ],\n  \"assignee\": \"bob\",\n  \"priority\": \"p1\",\n  \"comments\": []\n}"
+              }
+            ]
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b4b211c4-5741-4c20-b255-dd84721579bd",
+      "uuid": "4b82c97a-0640-4086-bd02-ff31e8e739c4",
+      "timestamp": "2026-12-08T12:25:14.017Z",
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 25,\n  \"title\": \"Login page times out on Safari\",\n  \"body\": \"\",\n  \"status\": \"open\",\n  \"labels\": [\n    \"bug\"\n  ],\n  \"assignee\": \"bob\",\n  \"priority\": \"p1\",\n  \"comments\": []\n}"
+        }
+      ],
+      "tool_result_meta": [
+        {
+          "id": "toolu_01TkFasPxuNrJ5gCKBFTzpZu",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFiTumVGoqAVVH9qgmM",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "I created tix issue #25, \"Login page times out on Safari,\" with the bug label, priority p1, assigned to bob. It's open and has no body."
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 252,
+          "cache_read_input_tokens": 18382,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 252
+          },
+          "output_tokens": 3,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b4b211c4-5741-4c20-b255-dd84721579bd",
+      "uuid": "f4148a4f-27d0-47b7-b555-0b4b77162377",
+      "timestamp": "2026-12-08T12:25:14.945Z",
+      "request_id": "req_011ChpFiTm5zgnA8HnVBySz1"
+    },
+    {
+      "duration_api_ms": 3361,
+      "stop_reason": "end_turn",
+      "session_id": "b4b211c4-5741-4c20-b255-dd84721579bd",
+      "total_cost_usd": 0.0021680700000000002,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 7800,
+        "cache_read_input_tokens": 47297,
+        "output_tokens": 269,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7800,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 48,
+            "cache_read_input_tokens": 18382,
+            "cache_creation_input_tokens": 252,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 252
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 269,
+          "cacheReadInputTokens": 47297,
+          "cacheCreationInputTokens": 7800,
+          "webSearchRequests": 0,
+          "costUSD": 0.0021680700000000002,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "safety_stops": 0,
+      "is_error": false,
+      "num_turns": 3,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "I created tix issue #25, \"Login page times out on Safari,\" with the bug label, priority p1, assigned to bob. It's open and has no body.",
+      "ttft_ms": 1405,
+      "type": "result",
+      "duration_ms": 3644,
+      "uuid": "5eb34f3a-23cc-4404-abe6-7470fd5d0329",
+      "ttft_stream_ms": 1215,
+      "time_to_request_ms": 272,
+      "first_content_frame_ms": 1215,
+      "queued_turn_count": 0,
+      "result_index": 0
+    }
+  ]
+}

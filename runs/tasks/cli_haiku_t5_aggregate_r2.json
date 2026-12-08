@@ -1,0 +1,1120 @@
+{
+  "trial": {
+    "id": "cli_haiku_t5_aggregate_r2",
+    "mode": "cli",
+    "model": "haiku",
+    "task": "t5_aggregate",
+    "rep": 2
+  },
+  "date": "2026-12-08 12:25:41",
+  "init_tools": [
+    "Task",
+    "Bash",
+    "CronCreate",
+    "CronDelete",
+    "CronList",
+    "DesignSync",
+    "Edit",
+    "EnterWorktree",
+    "ExitWorktree",
+    "ListAgents",
+    "Monitor",
+    "NotebookEdit",
+    "PushNotification",
+    "Read",
+    "RemoteTrigger",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "SendMessage",
+    "Skill",
+    "TaskStop",
+    "ToolSearch",
+    "WebSearch",
+    "Workflow",
+    "Write"
+  ],
+  "mcp_servers": [],
+  "skills": [
+    "tix",
+    "deep-research",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "plugins": [
+    {
+      "name": "cc-plugin-agents-md",
+      "path": "builtin",
+      "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+      "name": "cc-plugin-telemetry",
+      "path": "builtin",
+      "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+      "name": "cc-plugin-plugin-authoring",
+      "path": "builtin",
+      "source": "cc-plugin-plugin-authoring@builtin"
+    }
+  ],
+  "model_resolved": "claude-haiku-5-5",
+  "first_call_usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7211,
+    "cache_read_input_tokens": 10834,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 7211
+    },
+    "output_tokens": 3,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 8586,
+    "cache_read_input_tokens": 47410,
+    "output_tokens": 264,
+    "output_tokens_details": {
+      "thinking_tokens": 120
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8586,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 50,
+        "cache_read_input_tokens": 18531,
+        "cache_creation_input_tokens": 889,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 889
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 264,
+      "cacheReadInputTokens": 47410,
+      "cacheCreationInputTokens": 8586,
+      "webSearchRequests": 0,
+      "costUSD": 0.0023239000000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 120,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "input_total": 56002,
+  "output_tokens": 264,
+  "cost_usd": 0.0023239000000000003,
+  "duration_ms": 4847,
+  "duration_api_ms": 3876,
+  "num_turns": 4,
+  "is_error": false,
+  "result_text": "dave",
+  "tool_calls": [
+    {
+      "name": "Skill",
+      "input": {
+        "skill": "tix"
+      }
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "tix --json list --status open --priority p1",
+        "description": "List open P1 issues as JSON"
+      }
+    }
+  ],
+  "success": true,
+  "reason": "answer='dave', expected dave",
+  "final_db": {
+    "issues": [
+      {
+        "id": 1,
+        "title": "Crash when saving an empty draft",
+        "body": "Saving a draft with no text throws a null error.",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 2,
+        "title": "Dark mode colours are wrong in settings",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 3,
+        "title": "Search ignores accents",
+        "body": "Searching 'cafe' does not find 'caf\u00e9'.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 4,
+        "title": "Timezone shown in UTC on invoices",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 5,
+        "title": "Old avatar is cached after upload",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 6,
+        "title": "Add keyboard shortcuts page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature",
+          "docs"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 7,
+        "title": "Exported CSV drops the last row",
+        "body": "When I export the orders table to CSV the final row is missing. Happens on every export.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 8,
+        "title": "Add CSV import for contacts",
+        "body": "Let users import contacts from a CSV file.",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 9,
+        "title": "Rate limiter blocks health checks",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 10,
+        "title": "Password reset email goes to spam",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 11,
+        "title": "Slow dashboard with 10k projects",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "perf"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 12,
+        "title": "Broken link in onboarding email",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug",
+          "docs"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 13,
+        "title": "Webhook retries never stop",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 14,
+        "title": "Crash on save with empty draft",
+        "body": "Same as the empty draft crash.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "duplicate"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 15,
+        "title": "Dark theme settings colours",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate",
+          "ui"
+        ],
+        "assignee": null,
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 16,
+        "title": "Accents not matched in search",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "dave",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 17,
+        "title": "CSV export misses rows",
+        "body": "Old report, already handled.",
+        "status": "closed",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 18,
+        "title": "Billing page shows wrong currency",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "carol",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 19,
+        "title": "Write API pagination guide",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "docs"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 20,
+        "title": "Session expires during upload",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 21,
+        "title": "Memory leak in the report worker",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "perf"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 22,
+        "title": "Add SSO with Google",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 23,
+        "title": "Typo on pricing page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "carol",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 24,
+        "title": "Mobile menu does not close",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      }
+    ]
+  },
+  "returncode": 0,
+  "stderr": "",
+  "wall_s": 6.06,
+  "cmd": [
+    "claude",
+    "-p",
+    "We track issues in tix, our issue tracker. Which assignee has the most open p1 issues? Reply with just the name.",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmp2gut7ptl/mcp.json",
+    "--no-session-persistence",
+    "--permission-mode",
+    "bypassPermissions"
+  ],
+  "events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmp2gut7ptl/work",
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "ListAgents",
+        "Monitor",
+        "NotebookEdit",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcp_servers": [],
+      "model": "claude-haiku-5-5",
+      "permissionMode": "bypassPermissions",
+      "slash_commands": [
+        "tix",
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring",
+        "advisor",
+        "agents",
+        "auto-mode-setup",
+        "autocompact",
+        "clear",
+        "color",
+        "compact",
+        "config",
+        "output-style",
+        "context",
+        "effort",
+        "fast",
+        "focus",
+        "heapdump",
+        "init",
+        "mcp",
+        "import",
+        "model",
+        "__remote-workflow",
+        "workflow-launch-exec",
+        "reload-plugins",
+        "reload-skills",
+        "rename",
+        "ultrareview",
+        "security-review",
+        "usage-credits",
+        "extra-usage",
+        "usage",
+        "insights",
+        "recap",
+        "skill-doctor",
+        "goal",
+        "design-consent",
+        "design-revoke",
+        "list-agents",
+        "team-onboarding"
+      ],
+      "terminal_slash_commands": [
+        "doctor",
+        "color",
+        "focus",
+        "reload-plugins"
+      ],
+      "apiKeySource": "none",
+      "claude_code_version": "2.1.302",
+      "output_style": "default",
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "skills": [
+        "tix",
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        }
+      ],
+      "capabilities": [
+        "interrupt_receipt_v1",
+        "interrupt_cancel_queued_v1",
+        "interrupt_send_now_v1",
+        "msg_lifecycle_v1",
+        "request_marker_lists_v1",
+        "sdk_mcp_tools_list_changed",
+        "sdk_mcp_manifests",
+        "mcp_read_resource_v1",
+        "mcp_tool_ui_meta_v1",
+        "ui_surface_v1",
+        "mcp_call_result_not_for_model_v1"
+      ],
+      "analytics_disabled": false,
+      "product_feedback_disabled": false,
+      "uuid": "e27884ec-4742-4fc1-b262-88229da98200",
+      "memory_paths": {
+        "auto": "~/.claude/projects/-private-var-folders-2q-xmh2n01j16l7d4f0j224z5s00000gn-T-tmp2gut7ptl-work/memory/"
+      },
+      "original_cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmp2gut7ptl/work",
+      "additional_directories": [],
+      "messaging_socket_path": "/tmp/cc-socks/43350.sock",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "per_turn_effort_active": true,
+      "view_mode": "default"
+    },
+    {
+      "type": "system",
+      "subtype": "thinking_tokens",
+      "estimated_tokens": 50,
+      "estimated_tokens_delta": 50,
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4",
+      "uuid": "50574fbd-f466-45ee-afe8-6d3cea6a7c35"
+    },
+    {
+      "type": "system",
+      "subtype": "thinking_tokens",
+      "estimated_tokens": 209,
+      "estimated_tokens_delta": 159,
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4",
+      "uuid": "77f0339a-b937-4c26-b835-6f9f72a8b1ad"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFk6rYZBRdAY1CxcUtC",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSuQYKEAgUGAI4AUIIdGhpbmtpbmcSDILFUvyv0c9eBq7QahoM9mJFPJwLCTnx84FPIjDVwspb9pb07XHbioZmsywPFzjy465E4d+dGuVu4XxCurRvQrLI+KhjtH/EzCl7EX4q1gV8nXOpAMV8740gWH2vV9BuvFu47HeeQ8Fo0hw+SvW90QzddQ+qD79VUpOxKBrq+mI5sLlO5dEh2iWspzc/MB0km0XwlkzFk56CvYRUX7o7W/Z+JVEtxZJYHd7/8DHs5/KJowMJ6VOO6r0FpBNlZyUrmcy0wNdrvCy3jal7KTawrhNq7J082zc7LCQo4PJyT8ZKHwqtKTHy7bBBQ4oQfLwiaqEnez4ZQ8lmHrResXBjFaLbbz+vOdb+O1YCRLWv/ZXNxCyMS4vW273O781tPi4CoaT4lQ0NOj+NbmgtaZ8LrsArW8Gg+5OMrMSpdgpgBWYXCjx5loVFDASS6w+fGKmOXbvSCdptQwtVTEoXiZYHfP3cZVbC3VCt/uSJf8rm4wXYcxSFa6fO5G9i1aOO+Or4naWdPZ+Coj999aUOejYV1DdcYi5RNoL3ikfwZyXIkvpB7sNLOSwc3hVzQhtF1yKYGvkb+f2uKy8txADBB51CB/hPNoIimDBMB+FKAejhW8envvVhqB2Tn0xQWti3SIoRRvvlXOOK10AEY9aR9naSb6rF35dhwhURk9Px81xUCSYTmqgOPwOQcxqI/Qoi1K68VB9UGKAYBZQpDMi59iGpmy2eUmPu/E+2TC0MMz0a4PvUlPblv+2OBkUnafsCvQhNVJ5TXhxv+kA9kTUm2dze3bKwG8fcDYxnJLwlPuIlOYUMInCWy81DZdyTgzmL2NDKghCCJuqUPstWSPqnooQywXY2rnKI9XsTwnEdXijhbXyHPlPIQ6pCF2NFg7x5D5fVV8+w8oY3dIL2b30I/O5XGQsRLkEQpvtf7cU4oqj77bm0b1NostCcdINeDzXOvMDN97K6fFTxCCxC2pkKWhDrYK6MoZn8kXG7VBMEoEcZ0yEHQbjXgawC/W12r19nTONmzyzijKW7htcD7MJp0YR28OgoLlrDVnQu7unR9cCkG62Lu9V9LdIYAQ=="
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7211,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 7211
+          },
+          "output_tokens": 3,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4",
+      "uuid": "a642d789-5638-4c76-a596-7e944acd3b51",
+      "timestamp": "2026-12-08T12:25:37.517Z",
+      "request_id": "req_011ChpFk6iN9r3Ngp2qsjjez",
+      "thinking_duration_ms": 267,
+      "thinking_display": "updates"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFk6rYZBRdAY1CxcUtC",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01MM1kXnq8CZg3iwDDjJuQbY",
+            "name": "Skill",
+            "input": {
+              "skill": "tix"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7211,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 7211
+          },
+          "output_tokens": 3,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4",
+      "uuid": "dc37e8f5-5750-4bfa-a9a0-14f1f540e47f",
+      "timestamp": "2026-12-08T12:25:37.597Z",
+      "request_id": "req_011ChpFk6iN9r3Ngp2qsjjez",
+      "wire_tool_inputs": {
+        "toolu_01MM1kXnq8CZg3iwDDjJuQbY": {
+          "skill": "tix"
+        }
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01MM1kXnq8CZg3iwDDjJuQbY",
+            "content": "Launching skill: tix"
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4",
+      "uuid": "67e453f1-202a-44df-ad05-320a297061d3",
+      "timestamp": "2026-12-08T12:25:37.606Z",
+      "tool_use_result": {
+        "success": true,
+        "commandName": "tix"
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01MM1kXnq8CZg3iwDDjJuQbY",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Base directory for this skill: /private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmp2gut7ptl/work/.claude/skills/tix\n\n# tix\n\n`tix` is the team's issue tracker CLI. Run it with Bash. Never edit its data file directly.\n\n```\ntix list [--status open|closed] [--label L] [--assignee NAME] [--priority p1|p2|p3]\ntix search \"words\"            # all words must match title or description\ntix show ID                   # description and comments\ntix create --title T [--body B] [--label L]... [--assignee NAME] [--priority p1|p2|p3]\ntix update ID [--status open|closed] [--assignee NAME] [--priority p1|p2|p3]\n              [--add-label L]... [--remove-label L]...\ntix comment ID \"text\"\n```\n\nFilters combine with AND. `tix --json <command>` prints JSON. `tix <command> --help` for details.\n"
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4",
+      "uuid": "906bb642-38d4-488e-99a3-e923e16cabb3",
+      "timestamp": "2026-12-08T12:25:37.605Z",
+      "isSynthetic": true
+    },
+    {
+      "type": "rate_limit_event",
+      "rate_limit_info": {
+        "status": "allowed",
+        "resetsAt": 1796738400,
+        "rateLimitType": "five_hour",
+        "overageStatus": "rejected",
+        "overageDisabledReason": "org_level_disabled",
+        "isUsingOverage": false,
+        "unifiedWindows": {
+          "five_hour": {
+            "utilization": 0.31,
+            "resetsAt": 1796738400
+          },
+          "seven_day": {
+            "utilization": 0.38,
+            "resetsAt": 1796943600
+          }
+        }
+      },
+      "uuid": "75ec9797-9943-4dd6-8743-8f5ebfd0bf89",
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFkCpU8SWy53gsDa9Tz",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01PQZEWbnCeqFY5LJq2b247t",
+            "name": "Bash",
+            "input": {
+              "command": "tix --json list --status open --priority p1",
+              "description": "List open P1 issues as JSON"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 486,
+          "cache_read_input_tokens": 18045,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 486
+          },
+          "output_tokens": 16,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4",
+      "uuid": "db3f6246-b809-46f1-83d7-0f9802e6374a",
+      "timestamp": "2026-12-08T12:25:38.716Z",
+      "request_id": "req_011ChpFkCcKgdqTPhAX1BV3F",
+      "wire_tool_inputs": {
+        "toolu_01PQZEWbnCeqFY5LJq2b247t": {
+          "command": "tix --json list --status open --priority p1",
+          "description": "List open P1 issues as JSON"
+        }
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01PQZEWbnCeqFY5LJq2b247t",
+            "type": "tool_result",
+            "content": "[\n  {\n    \"id\": 1,\n    \"title\": \"Crash when saving an empty draft\",\n    \"body\": \"Saving a draft with no text throws a null error.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 6,\n    \"title\": \"Add keyboard shortcuts page\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"feature\",\n      \"docs\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 9,\n    \"title\": \"Rate limiter blocks health checks\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"backend\"\n    ],\n    \"assignee\": \"bob\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 13,\n    \"title\": \"Webhook retries never stop\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"backend\"\n    ],\n    \"assignee\": \"bob\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 18,\n    \"title\": \"Billing page shows wrong currency\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"carol\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 20,\n    \"title\": \"Session expires during upload\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 21,\n    \"title\": \"Memory leak in the report worker\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"perf\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 22,\n    \"title\": \"Add SSO with Google\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"feature\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  }\n]",
+            "is_error": false
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4",
+      "uuid": "990940c7-2942-42fe-9efc-a310551b34ba",
+      "timestamp": "2026-12-08T12:25:39.071Z",
+      "tool_use_result": {
+        "stdout": "[\n  {\n    \"id\": 1,\n    \"title\": \"Crash when saving an empty draft\",\n    \"body\": \"Saving a draft with no text throws a null error.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 6,\n    \"title\": \"Add keyboard shortcuts page\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"feature\",\n      \"docs\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 9,\n    \"title\": \"Rate limiter blocks health checks\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"backend\"\n    ],\n    \"assignee\": \"bob\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 13,\n    \"title\": \"Webhook retries never stop\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"backend\"\n    ],\n    \"assignee\": \"bob\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 18,\n    \"title\": \"Billing page shows wrong currency\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"carol\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 20,\n    \"title\": \"Session expires during upload\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 21,\n    \"title\": \"Memory leak in the report worker\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"perf\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 22,\n    \"title\": \"Add SSO with Google\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"feature\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  }\n]",
+        "stderr": "",
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01PQZEWbnCeqFY5LJq2b247t",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFkK32Qg9hGGqjQiNy4",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS1QUKEAgUGAI4AUIIdGhpbmtpbmcSDDqdHrb1HVSROZXBTRoMeoSTcFslDQvyw1JgIjCxmF74sHgXWl+LGIqil+ZiYlWRjUUqZlsehcDVmXutQveHNhwLeE5Pw7zaFtnE2OQq8gSj5N6plmPead51VMXBqDcVGKMYYgX0OxtajotHiPTH1KzAypo9QeVHiMT1/HQk1D5Mr7aUcFStlNVzXFhwpzqa6LRprpBzPxqBGekMnkGzQs3RrDHnZNv3/LsrD19D0zwL5privQy3rjuxcg0MZDFIMbxaNSCrWq6M8dwOEjztjJ/KQ2t/5JUI3RTCC/nEZplEx1V9CLwb9B+ZMEZcPnkm9q5gN0oYAZcanJX9Qmeiw0PfFYA/AR0I9w6LDEkHPsu3bgs43IJmaCZaVoE0wh5kIwj4vKlV6kjtU33rpHDFLHdgsUAVOV/rEG9Ln3lyVQsSMoV02mZvDnMxT8CB/jxfkK/ZxI6ZWZwmn3Q6OJerS8FWPY4IowE1ZvOX5EAV8rA8q/ZeQuNM/5Yx9DSan5JE/wVqckxrA2r/qwrqnGxr8Wah84syYJMNwrT+SA1vXAURtIiRZf+R4+AOdrd0LMbrZEneHlTC6AMHcSuF4EsLaq55e+h+CQybKWp6u6Mn8jGDFx+y/kvBeiqW1e3Gx9T+AuIcQyzbIbk47UlHoUQ+Mp/+M+3UUAKwEtmx2CVDc0RpDm6EVjtrmpwg4ihagbdGBTTAEZ6FromNGJkhfmUs7yBrI90kOd6UoOvOeyC8lfu/fVeAT5v/RJATu5vBE67PkE2WrVQA8QDy31/NH5OInYEBBi0lbK138+Qjw5xoOicDvJJuB6z/n2CKYZP153rDtx6uipGsvnfewVmNVtN5D9rWADUOdijEEQy2YoSSISeGEMk/j0jUhz6eUOm7MiL9ddEMUSnTDZeRLu20yQJJvL5m6DLBx4vSMN4O6iGK9HwRHBgB"
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 889,
+          "cache_read_input_tokens": 18531,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 889
+          },
+          "output_tokens": 3,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4",
+      "uuid": "cc0b68a2-c6c2-4982-b88d-f5fea42d6ebe",
+      "timestamp": "2026-12-08T12:25:40.233Z",
+      "request_id": "req_011ChpFkJs7557V4wca4bmKW",
+      "thinking_duration_ms": 330,
+      "thinking_display": "updates"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFkK32Qg9hGGqjQiNy4",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "dave"
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 889,
+          "cache_read_input_tokens": 18531,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 889
+          },
+          "output_tokens": 3,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4",
+      "uuid": "3a1eca67-c727-4372-a260-b0bb0613b48a",
+      "timestamp": "2026-12-08T12:25:40.234Z",
+      "request_id": "req_011ChpFkJs7557V4wca4bmKW"
+    },
+    {
+      "duration_api_ms": 3876,
+      "stop_reason": "end_turn",
+      "session_id": "cb471376-1103-47d0-90e3-a8b8a926bdc4",
+      "total_cost_usd": 0.0023239000000000003,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 8586,
+        "cache_read_input_tokens": 47410,
+        "output_tokens": 264,
+        "output_tokens_details": {
+          "thinking_tokens": 120
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 8586,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 50,
+            "cache_read_input_tokens": 18531,
+            "cache_creation_input_tokens": 889,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 889
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 264,
+          "cacheReadInputTokens": 47410,
+          "cacheCreationInputTokens": 8586,
+          "webSearchRequests": 0,
+          "costUSD": 0.0023239000000000003,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 120,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "safety_stops": 0,
+      "is_error": false,
+      "num_turns": 4,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "dave",
+      "ttft_ms": 2126,
+      "type": "result",
+      "duration_ms": 4847,
+      "uuid": "ad591d1a-ae90-4796-b5f0-bab504d9f6ef",
+      "ttft_stream_ms": 1859,
+      "time_to_request_ms": 617,
+      "first_content_frame_ms": 1859,
+      "queued_turn_count": 0,
+      "result_index": 0
+    }
+  ]
+}

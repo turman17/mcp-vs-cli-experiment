@@ -1,0 +1,100 @@
+{
+  "name": "database",
+  "tools": [
+    {
+      "name": "list_schemas",
+      "description": "List schemas in the connected database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "list_tables",
+      "description": "List tables in a schema with row estimates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string",
+            "description": "Schema name, default public."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "describe_table",
+      "description": "Show columns, types, indexes and foreign keys of a table.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "description": "Table name, optionally schema-qualified."
+          }
+        },
+        "required": [
+          "table"
+        ]
+      }
+    },
+    {
+      "name": "query",
+      "description": "Run a read-only SQL query and return rows as JSON. Statements that write are rejected.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "SQL SELECT statement."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum rows to return."
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    },
+    {
+      "name": "explain",
+      "description": "Return the query plan for a SQL statement.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "SQL statement."
+          },
+          "analyze": {
+            "type": "boolean",
+            "description": "Run EXPLAIN ANALYZE."
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    },
+    {
+      "name": "execute",
+      "description": "Run a SQL statement that changes data or schema. Requires write access.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "SQL statement."
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    }
+  ]
+}

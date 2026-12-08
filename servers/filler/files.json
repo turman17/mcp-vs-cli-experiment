@@ -1,0 +1,201 @@
+{
+  "name": "files",
+  "tools": [
+    {
+      "name": "read_file",
+      "description": "Read a text file and return its contents.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path inside an allowed directory."
+          },
+          "head": {
+            "type": "integer",
+            "description": "Only the first N lines."
+          },
+          "tail": {
+            "type": "integer",
+            "description": "Only the last N lines."
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "read_multiple_files",
+      "description": "Read several files at once.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "description": "Paths to read.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "paths"
+        ]
+      }
+    },
+    {
+      "name": "write_file",
+      "description": "Create or overwrite a file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path."
+          },
+          "content": {
+            "type": "string",
+            "description": "New content."
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "edit_file",
+      "description": "Apply line-based edits to a file and return a git-style diff.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path."
+          },
+          "edits": {
+            "type": "array",
+            "description": "List of {oldText, newText} pairs.",
+            "items": {
+              "type": "object"
+            }
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "Preview without writing."
+          }
+        },
+        "required": [
+          "path",
+          "edits"
+        ]
+      }
+    },
+    {
+      "name": "create_directory",
+      "description": "Create a directory, including parents.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path."
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "list_directory",
+      "description": "List files and directories in a path.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path."
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "directory_tree",
+      "description": "Return a recursive JSON tree of a directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path."
+          },
+          "exclude": {
+            "type": "array",
+            "description": "Glob patterns to skip.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "move_file",
+      "description": "Move or rename a file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "From."
+          },
+          "destination": {
+            "type": "string",
+            "description": "To."
+          }
+        },
+        "required": [
+          "source",
+          "destination"
+        ]
+      }
+    },
+    {
+      "name": "search_files",
+      "description": "Find files whose names match a glob pattern.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Root path."
+          },
+          "pattern": {
+            "type": "string",
+            "description": "Glob pattern."
+          },
+          "exclude": {
+            "type": "array",
+            "description": "Glob patterns to skip.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "path",
+          "pattern"
+        ]
+      }
+    }
+  ]
+}

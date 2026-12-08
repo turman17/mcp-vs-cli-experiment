@@ -1,0 +1,1038 @@
+{
+  "trial": {
+    "id": "cli_sonnet_t5_aggregate_r1",
+    "mode": "cli",
+    "model": "sonnet",
+    "task": "t5_aggregate",
+    "rep": 1
+  },
+  "date": "2026-12-08 12:25:10",
+  "init_tools": [
+    "Task",
+    "Bash",
+    "CronCreate",
+    "CronDelete",
+    "CronList",
+    "DesignSync",
+    "Edit",
+    "EnterWorktree",
+    "ExitWorktree",
+    "ListAgents",
+    "Monitor",
+    "NotebookEdit",
+    "PushNotification",
+    "Read",
+    "RemoteTrigger",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "SendMessage",
+    "Skill",
+    "TaskStop",
+    "ToolSearch",
+    "WebSearch",
+    "Workflow",
+    "Write"
+  ],
+  "mcp_servers": [],
+  "skills": [
+    "tix",
+    "deep-research",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "plugins": [
+    {
+      "name": "cc-plugin-agents-md",
+      "path": "builtin",
+      "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+      "name": "cc-plugin-telemetry",
+      "path": "builtin",
+      "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+      "name": "cc-plugin-plugin-authoring",
+      "path": "builtin",
+      "source": "cc-plugin-plugin-authoring@builtin"
+    }
+  ],
+  "model_resolved": "claude-sonnet-5-5",
+  "first_call_usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6386,
+    "cache_read_input_tokens": 10834,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6386
+    },
+    "output_tokens": 16,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 7062,
+    "cache_read_input_tokens": 45659,
+    "output_tokens": 111,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7062,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 5,
+        "cache_read_input_tokens": 17605,
+        "cache_creation_input_tokens": 291,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 291
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 111,
+      "cacheReadInputTokens": 45659,
+      "cacheCreationInputTokens": 7062,
+      "webSearchRequests": 0,
+      "costUSD": 0.0339399,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "input_total": 52729,
+  "output_tokens": 111,
+  "cost_usd": 0.0339399,
+  "duration_ms": 4137,
+  "duration_api_ms": 3535,
+  "num_turns": 4,
+  "is_error": false,
+  "result_text": "Dave",
+  "tool_calls": [
+    {
+      "name": "Skill",
+      "input": {
+        "skill": "tix"
+      }
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "tix list --status open --priority p1"
+      }
+    }
+  ],
+  "success": true,
+  "reason": "answer='Dave', expected dave",
+  "final_db": {
+    "issues": [
+      {
+        "id": 1,
+        "title": "Crash when saving an empty draft",
+        "body": "Saving a draft with no text throws a null error.",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 2,
+        "title": "Dark mode colours are wrong in settings",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 3,
+        "title": "Search ignores accents",
+        "body": "Searching 'cafe' does not find 'caf\u00e9'.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 4,
+        "title": "Timezone shown in UTC on invoices",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 5,
+        "title": "Old avatar is cached after upload",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 6,
+        "title": "Add keyboard shortcuts page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature",
+          "docs"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 7,
+        "title": "Exported CSV drops the last row",
+        "body": "When I export the orders table to CSV the final row is missing. Happens on every export.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 8,
+        "title": "Add CSV import for contacts",
+        "body": "Let users import contacts from a CSV file.",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 9,
+        "title": "Rate limiter blocks health checks",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 10,
+        "title": "Password reset email goes to spam",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 11,
+        "title": "Slow dashboard with 10k projects",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "perf"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 12,
+        "title": "Broken link in onboarding email",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug",
+          "docs"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 13,
+        "title": "Webhook retries never stop",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 14,
+        "title": "Crash on save with empty draft",
+        "body": "Same as the empty draft crash.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "duplicate"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 15,
+        "title": "Dark theme settings colours",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate",
+          "ui"
+        ],
+        "assignee": null,
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 16,
+        "title": "Accents not matched in search",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "dave",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 17,
+        "title": "CSV export misses rows",
+        "body": "Old report, already handled.",
+        "status": "closed",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 18,
+        "title": "Billing page shows wrong currency",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "carol",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 19,
+        "title": "Write API pagination guide",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "docs"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 20,
+        "title": "Session expires during upload",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 21,
+        "title": "Memory leak in the report worker",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "perf"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 22,
+        "title": "Add SSO with Google",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 23,
+        "title": "Typo on pricing page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "carol",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 24,
+        "title": "Mobile menu does not close",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      }
+    ]
+  },
+  "returncode": 0,
+  "stderr": "",
+  "wall_s": 5.09,
+  "cmd": [
+    "claude",
+    "-p",
+    "We track issues in tix, our issue tracker. Which assignee has the most open p1 issues? Reply with just the name.",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpurb0fbet/mcp.json",
+    "--no-session-persistence",
+    "--permission-mode",
+    "bypassPermissions"
+  ],
+  "events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpurb0fbet/work",
+      "session_id": "2bc1e9d2-deae-49b2-bfe8-b42b2ffd67ba",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "ListAgents",
+        "Monitor",
+        "NotebookEdit",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcp_servers": [],
+      "model": "claude-sonnet-5-5",
+      "permissionMode": "bypassPermissions",
+      "slash_commands": [
+        "tix",
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring",
+        "advisor",
+        "agents",
+        "auto-mode-setup",
+        "autocompact",
+        "clear",
+        "color",
+        "compact",
+        "config",
+        "output-style",
+        "context",
+        "effort",
+        "fast",
+        "focus",
+        "heapdump",
+        "init",
+        "mcp",
+        "import",
+        "model",
+        "__remote-workflow",
+        "workflow-launch-exec",
+        "reload-plugins",
+        "reload-skills",
+        "rename",
+        "ultrareview",
+        "security-review",
+        "usage-credits",
+        "extra-usage",
+        "usage",
+        "insights",
+        "recap",
+        "skill-doctor",
+        "goal",
+        "design-consent",
+        "design-revoke",
+        "list-agents",
+        "team-onboarding"
+      ],
+      "terminal_slash_commands": [
+        "doctor",
+        "color",
+        "focus",
+        "reload-plugins"
+      ],
+      "apiKeySource": "none",
+      "claude_code_version": "2.1.302",
+      "output_style": "default",
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "skills": [
+        "tix",
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        }
+      ],
+      "capabilities": [
+        "interrupt_receipt_v1",
+        "interrupt_cancel_queued_v1",
+        "interrupt_send_now_v1",
+        "msg_lifecycle_v1",
+        "request_marker_lists_v1",
+        "sdk_mcp_tools_list_changed",
+        "sdk_mcp_manifests",
+        "mcp_read_resource_v1",
+        "mcp_tool_ui_meta_v1",
+        "ui_surface_v1",
+        "mcp_call_result_not_for_model_v1"
+      ],
+      "analytics_disabled": false,
+      "product_feedback_disabled": false,
+      "uuid": "aee11789-073f-4421-a7df-06f7e0c448c9",
+      "memory_paths": {
+        "auto": "~/.claude/projects/-private-var-folders-2q-xmh2n01j16l7d4f0j224z5s00000gn-T-tmpurb0fbet-work/memory/"
+      },
+      "original_cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpurb0fbet/work",
+      "additional_directories": [],
+      "messaging_socket_path": "/tmp/cc-socks/41283.sock",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "per_turn_effort_active": true,
+      "view_mode": "default"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFhuHDc1qSYzQNy5iQ9",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01D2FQD52QVUprxmXSTAwhgt",
+            "name": "Skill",
+            "input": {
+              "skill": "tix"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6386,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6386
+          },
+          "output_tokens": 16,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "2bc1e9d2-deae-49b2-bfe8-b42b2ffd67ba",
+      "uuid": "6233b721-ade1-4091-b53e-5bde98bf8474",
+      "timestamp": "2026-12-08T12:25:07.850Z",
+      "request_id": "req_011ChpFhu4peuWBG3HJG25zS",
+      "wire_tool_inputs": {
+        "toolu_01D2FQD52QVUprxmXSTAwhgt": {
+          "skill": "tix"
+        }
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01D2FQD52QVUprxmXSTAwhgt",
+            "content": "Launching skill: tix"
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "2bc1e9d2-deae-49b2-bfe8-b42b2ffd67ba",
+      "uuid": "abb6a5f2-f0c1-44a4-8139-cc0d56698822",
+      "timestamp": "2026-12-08T12:25:07.860Z",
+      "tool_use_result": {
+        "success": true,
+        "commandName": "tix"
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01D2FQD52QVUprxmXSTAwhgt",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Base directory for this skill: /private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpurb0fbet/work/.claude/skills/tix\n\n# tix\n\n`tix` is the team's issue tracker CLI. Run it with Bash. Never edit its data file directly.\n\n```\ntix list [--status open|closed] [--label L] [--assignee NAME] [--priority p1|p2|p3]\ntix search \"words\"            # all words must match title or description\ntix show ID                   # description and comments\ntix create --title T [--body B] [--label L]... [--assignee NAME] [--priority p1|p2|p3]\ntix update ID [--status open|closed] [--assignee NAME] [--priority p1|p2|p3]\n              [--add-label L]... [--remove-label L]...\ntix comment ID \"text\"\n```\n\nFilters combine with AND. `tix --json <command>` prints JSON. `tix <command> --help` for details.\n"
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "2bc1e9d2-deae-49b2-bfe8-b42b2ffd67ba",
+      "uuid": "8d608351-f02d-4866-9b89-9f3567d37bd7",
+      "timestamp": "2026-12-08T12:25:07.858Z",
+      "isSynthetic": true
+    },
+    {
+      "type": "rate_limit_event",
+      "rate_limit_info": {
+        "status": "allowed",
+        "resetsAt": 1796738400,
+        "rateLimitType": "five_hour",
+        "overageStatus": "rejected",
+        "overageDisabledReason": "org_level_disabled",
+        "isUsingOverage": false,
+        "unifiedWindows": {
+          "five_hour": {
+            "utilization": 0.29,
+            "resetsAt": 1796738400
+          },
+          "seven_day": {
+            "utilization": 0.37,
+            "resetsAt": 1796943600
+          }
+        }
+      },
+      "uuid": "e4ac1470-a1c4-434b-8b07-c330edf2ee33",
+      "session_id": "2bc1e9d2-deae-49b2-bfe8-b42b2ffd67ba"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFi1iReXonr7E44nsjV",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01UM7bXmivEgpyKWMKApLucD",
+            "name": "Bash",
+            "input": {
+              "command": "tix list --status open --priority p1"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 4,
+          "cache_creation_input_tokens": 385,
+          "cache_read_input_tokens": 17220,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 385
+          },
+          "output_tokens": 16,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "2bc1e9d2-deae-49b2-bfe8-b42b2ffd67ba",
+      "uuid": "838c5a45-929e-4fd6-953b-4ae744f02568",
+      "timestamp": "2026-12-08T12:25:09.094Z",
+      "request_id": "req_011ChpFi1YzwSEGYsnN1orWU",
+      "wire_tool_inputs": {
+        "toolu_01UM7bXmivEgpyKWMKApLucD": {
+          "command": "tix list --status open --priority p1"
+        }
+      }
+    },
+    {
+      "type": "rate_limit_event",
+      "rate_limit_info": {
+        "status": "allowed",
+        "resetsAt": 1796738400,
+        "rateLimitType": "five_hour",
+        "overageStatus": "rejected",
+        "overageDisabledReason": "org_level_disabled",
+        "isUsingOverage": false,
+        "unifiedWindows": {
+          "five_hour": {
+            "utilization": 0.3,
+            "resetsAt": 1796738400
+          },
+          "seven_day": {
+            "utilization": 0.37,
+            "resetsAt": 1796943600
+          }
+        }
+      },
+      "uuid": "4bcccfb6-e247-45fb-a6e4-29433f88adcf",
+      "session_id": "2bc1e9d2-deae-49b2-bfe8-b42b2ffd67ba"
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01UM7bXmivEgpyKWMKApLucD",
+            "type": "tool_result",
+            "content": "#1   open   p1 alice    [bug] Crash when saving an empty draft\n#6   open   p1 alice    [feature,docs] Add keyboard shortcuts page\n#9   open   p1 bob      [bug,backend] Rate limiter blocks health checks\n#13  open   p1 bob      [bug,backend] Webhook retries never stop\n#18  open   p1 carol    [bug] Billing page shows wrong currency\n#20  open   p1 dave     [bug] Session expires during upload\n#21  open   p1 dave     [bug,perf] Memory leak in the report worker\n#22  open   p1 dave     [feature] Add SSO with Google\n8 issue(s)",
+            "is_error": false
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "2bc1e9d2-deae-49b2-bfe8-b42b2ffd67ba",
+      "uuid": "18f747ca-30a1-489f-9e2c-4d19e46a4638",
+      "timestamp": "2026-12-08T12:25:09.488Z",
+      "tool_use_result": {
+        "stdout": "#1   open   p1 alice    [bug] Crash when saving an empty draft\n#6   open   p1 alice    [feature,docs] Add keyboard shortcuts page\n#9   open   p1 bob      [bug,backend] Rate limiter blocks health checks\n#13  open   p1 bob      [bug,backend] Webhook retries never stop\n#18  open   p1 carol    [bug] Billing page shows wrong currency\n#20  open   p1 dave     [bug] Session expires during upload\n#21  open   p1 dave     [bug,perf] Memory leak in the report worker\n#22  open   p1 dave     [feature] Add SSO with Google\n8 issue(s)",
+        "stderr": "",
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01UM7bXmivEgpyKWMKApLucD",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFi8ZvvyPgXqkVz1y7b",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Dave"
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 291,
+          "cache_read_input_tokens": 17605,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 291
+          },
+          "output_tokens": 5,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "2bc1e9d2-deae-49b2-bfe8-b42b2ffd67ba",
+      "uuid": "8192d04b-1006-4626-ae34-52444053ee8c",
+      "timestamp": "2026-12-08T12:25:10.253Z",
+      "request_id": "req_011ChpFi8Q1PqUEop5THxCgd"
+    },
+    {
+      "duration_api_ms": 3535,
+      "stop_reason": "end_turn",
+      "session_id": "2bc1e9d2-deae-49b2-bfe8-b42b2ffd67ba",
+      "total_cost_usd": 0.0339399,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 7062,
+        "cache_read_input_tokens": 45659,
+        "output_tokens": 111,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7062,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 5,
+            "cache_read_input_tokens": 17605,
+            "cache_creation_input_tokens": 291,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 291
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 8,
+          "outputTokens": 111,
+          "cacheReadInputTokens": 45659,
+          "cacheCreationInputTokens": 7062,
+          "webSearchRequests": 0,
+          "costUSD": 0.0339399,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "safety_stops": 0,
+      "is_error": false,
+      "num_turns": 4,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "Dave",
+      "ttft_ms": 1722,
+      "type": "result",
+      "duration_ms": 4137,
+      "uuid": "1dd5f5ce-08c3-450a-97cf-8e9c858ddb98",
+      "ttft_stream_ms": 1314,
+      "time_to_request_ms": 210,
+      "first_content_frame_ms": 1314,
+      "queued_turn_count": 0,
+      "result_index": 0
+    }
+  ]
+}

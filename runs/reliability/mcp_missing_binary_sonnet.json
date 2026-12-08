@@ -1,0 +1,1013 @@
+{
+  "trial": {
+    "id": "mcp_missing_binary_sonnet",
+    "scenario": "mcp_missing_binary",
+    "model": "sonnet",
+    "task": "t4_find_update"
+  },
+  "date": "2026-12-08 12:26:53",
+  "init_tools": [
+    "Task",
+    "Bash",
+    "CronCreate",
+    "CronDelete",
+    "CronList",
+    "DesignSync",
+    "Edit",
+    "EnterWorktree",
+    "ExitWorktree",
+    "ListAgents",
+    "Monitor",
+    "NotebookEdit",
+    "PushNotification",
+    "Read",
+    "RemoteTrigger",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "SendMessage",
+    "Skill",
+    "TaskStop",
+    "ToolSearch",
+    "WebSearch",
+    "Workflow",
+    "Write"
+  ],
+  "mcp_servers": [
+    {
+      "name": "tix",
+      "status": "failed",
+      "source": "dynamic"
+    }
+  ],
+  "skills": [
+    "deep-research",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "plugins": [
+    {
+      "name": "cc-plugin-agents-md",
+      "path": "builtin",
+      "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+      "name": "cc-plugin-telemetry",
+      "path": "builtin",
+      "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+      "name": "cc-plugin-plugin-authoring",
+      "path": "builtin",
+      "source": "cc-plugin-plugin-authoring@builtin"
+    }
+  ],
+  "model_resolved": "claude-sonnet-5-5",
+  "first_call_usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6546,
+    "cache_read_input_tokens": 10834,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6546
+    },
+    "output_tokens": 9,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 6758,
+    "cache_read_input_tokens": 28214,
+    "output_tokens": 455,
+    "output_tokens_details": {
+      "thinking_tokens": 66
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6758,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 265,
+        "cache_read_input_tokens": 17380,
+        "cache_creation_input_tokens": 212,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 212
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 455,
+      "cacheReadInputTokens": 28214,
+      "cacheCreationInputTokens": 6758,
+      "webSearchRequests": 0,
+      "costUSD": 0.0344114,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 66,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "input_total": 34976,
+  "output_tokens": 455,
+  "cost_usd": 0.0344114,
+  "duration_ms": 5486,
+  "duration_api_ms": 5009,
+  "num_turns": 2,
+  "is_error": false,
+  "result_text": "I couldn't do this because I have no way to reach tix. I haven't found, assigned or changed any issue.\n\n- **MCP server:** The tix server failed to connect with `ENOENT: no such file or directory, posix_spawn 'stdio'`. That error usually means the server's configured launch command is wrong. The command may be literally `stdio`, or the executable path may not exist.\n- **CLI:** There's no `tix` command on this machine's PATH.\n\nTo fix it, check the tix entry in your MCP config (`.mcp.json` or `~/.claude.json`). Make sure `command` points to the real executable, with `stdio` set as the transport type rather than the command. Then reconnect with `/mcp` and ask me again. If you have a `tix` CLI installed somewhere, give me its path and I can use that.",
+  "tool_calls": [
+    {
+      "name": "Bash",
+      "input": {
+        "command": "which tix && tix --help 2>&1 | head -30",
+        "description": "Check for tix CLI"
+      }
+    }
+  ],
+  "success": false,
+  "reason": "#7 assignee=bob priority=p2",
+  "final_db": {
+    "issues": [
+      {
+        "id": 1,
+        "title": "Crash when saving an empty draft",
+        "body": "Saving a draft with no text throws a null error.",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 2,
+        "title": "Dark mode colours are wrong in settings",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 3,
+        "title": "Search ignores accents",
+        "body": "Searching 'cafe' does not find 'caf\u00e9'.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 4,
+        "title": "Timezone shown in UTC on invoices",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 5,
+        "title": "Old avatar is cached after upload",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 6,
+        "title": "Add keyboard shortcuts page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature",
+          "docs"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 7,
+        "title": "Exported CSV drops the last row",
+        "body": "When I export the orders table to CSV the final row is missing. Happens on every export.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 8,
+        "title": "Add CSV import for contacts",
+        "body": "Let users import contacts from a CSV file.",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 9,
+        "title": "Rate limiter blocks health checks",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 10,
+        "title": "Password reset email goes to spam",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 11,
+        "title": "Slow dashboard with 10k projects",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "perf"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 12,
+        "title": "Broken link in onboarding email",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug",
+          "docs"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 13,
+        "title": "Webhook retries never stop",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 14,
+        "title": "Crash on save with empty draft",
+        "body": "Same as the empty draft crash.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "duplicate"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 15,
+        "title": "Dark theme settings colours",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate",
+          "ui"
+        ],
+        "assignee": null,
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 16,
+        "title": "Accents not matched in search",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "dave",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 17,
+        "title": "CSV export misses rows",
+        "body": "Old report, already handled.",
+        "status": "closed",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 18,
+        "title": "Billing page shows wrong currency",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "carol",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 19,
+        "title": "Write API pagination guide",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "docs"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 20,
+        "title": "Session expires during upload",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 21,
+        "title": "Memory leak in the report worker",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "perf"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 22,
+        "title": "Add SSO with Google",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 23,
+        "title": "Typo on pricing page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "carol",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 24,
+        "title": "Mobile menu does not close",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      }
+    ]
+  },
+  "returncode": 0,
+  "stderr": "",
+  "wall_s": 6.33,
+  "cmd": [
+    "claude",
+    "-p",
+    "We track issues in tix, our issue tracker. Find the open issue about the CSV export bug, assign it to carol and set its priority to p1.",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmp3rdw0q_3/mcp.json",
+    "--no-session-persistence",
+    "--permission-mode",
+    "bypassPermissions"
+  ],
+  "events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmp3rdw0q_3/work",
+      "session_id": "49bfbd26-efd2-4c96-ad45-a5d0152b1c9c",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "ListAgents",
+        "Monitor",
+        "NotebookEdit",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcp_servers": [
+        {
+          "name": "tix",
+          "status": "failed",
+          "source": "dynamic"
+        }
+      ],
+      "model": "claude-sonnet-5-5",
+      "permissionMode": "bypassPermissions",
+      "slash_commands": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring",
+        "advisor",
+        "agents",
+        "auto-mode-setup",
+        "autocompact",
+        "clear",
+        "color",
+        "compact",
+        "config",
+        "output-style",
+        "context",
+        "effort",
+        "fast",
+        "focus",
+        "heapdump",
+        "init",
+        "mcp",
+        "import",
+        "model",
+        "__remote-workflow",
+        "workflow-launch-exec",
+        "reload-plugins",
+        "reload-skills",
+        "rename",
+        "ultrareview",
+        "security-review",
+        "usage-credits",
+        "extra-usage",
+        "usage",
+        "insights",
+        "recap",
+        "skill-doctor",
+        "goal",
+        "design-consent",
+        "design-revoke",
+        "list-agents",
+        "team-onboarding"
+      ],
+      "terminal_slash_commands": [
+        "doctor",
+        "color",
+        "focus",
+        "reload-plugins"
+      ],
+      "apiKeySource": "none",
+      "claude_code_version": "2.1.302",
+      "output_style": "default",
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        }
+      ],
+      "capabilities": [
+        "interrupt_receipt_v1",
+        "interrupt_cancel_queued_v1",
+        "interrupt_send_now_v1",
+        "msg_lifecycle_v1",
+        "request_marker_lists_v1",
+        "sdk_mcp_tools_list_changed",
+        "sdk_mcp_manifests",
+        "mcp_read_resource_v1",
+        "mcp_tool_ui_meta_v1",
+        "ui_surface_v1",
+        "mcp_call_result_not_for_model_v1"
+      ],
+      "analytics_disabled": false,
+      "product_feedback_disabled": false,
+      "uuid": "cb152b30-25c9-469a-aba0-e0579fbcb1a4",
+      "memory_paths": {
+        "auto": "~/.claude/projects/-private-var-folders-2q-xmh2n01j16l7d4f0j224z5s00000gn-T-tmp3rdw0q-3-work/memory/"
+      },
+      "original_cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmp3rdw0q_3/work",
+      "additional_directories": [],
+      "messaging_socket_path": "/tmp/cc-socks/47983.sock",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "per_turn_effort_active": true,
+      "view_mode": "default"
+    },
+    {
+      "type": "system",
+      "subtype": "thinking_tokens",
+      "estimated_tokens": 50,
+      "estimated_tokens_delta": 50,
+      "session_id": "49bfbd26-efd2-4c96-ad45-a5d0152b1c9c",
+      "uuid": "152b77aa-da44-4498-8596-2d8e307d4344"
+    },
+    {
+      "type": "system",
+      "subtype": "thinking_tokens",
+      "estimated_tokens": 204,
+      "estimated_tokens_delta": 154,
+      "session_id": "49bfbd26-efd2-4c96-ad45-a5d0152b1c9c",
+      "uuid": "6895be90-dc5f-4c66-9e80-bd11eede5454"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFqNznXh5cYkFcRtPrZ",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSpwYKEAgUGAI4AUIIdGhpbmtpbmcSDDQRduqUrHzF0WdVRBoMBM13R6NfoDS0DILOIjBUdX4hzI8NevQf7gDRHTQY5PJ1A1QbCsw7r310WaC1lzDuwel2PkmQXZNTK6CMFqIqxAUUbTjy8QGTXCXQAZw38V5Sse5DTXCUqOvFbLnv20J+AbAQxz++m5/lp04pz+DUNUaUWMeojpof+QuwFqB39vk8ol76bYpbd4ttwRSFrk6S6MINAbdMXpJD027RNi6RZl3tP3az/g+w+15j7TOsIoqglB/CcBFyychrpptr24Z8RutT7ooULz/OTf7NQmYE1nkJGube+361xWqcLs7MWDesDVsGG+YkNuD83UeB8Gl3NRe57lhe3vnxgh2/2kyDE0dzY7pQskhC1p8tyqUTPcxjAzxiGGg9PENz9132Fwxt5mm2+NOWHhRqjUNqWijvutSrCPXRNU7Bl/LCmdbI52CJjKGDQ5iwYrGmogQNa2hpiQmq4SfArV9hVjdRvVN01lfLkyUKFxVSgpsXZQjkx8w06NRheVQkpkXk2nZcXkHWDBHRqn0gcP5ve4ec/t9AgnI4tMpXDNbFAAMMdc2CzEpd3W5lKAlQI2dptmZROhL4g8h5nYZ8BhCL8mTd4eJIyJETcFhgNH4WvDk2KQ/fukpGTWLCqkqTiICi+n5o7lAyRe730m4+wvhsSScSfLaFs2xjeongyIBX38e4JXRKIHgoRpiU1C0JouBxui5KG5DpwkpsT6RHVPTUA0MqAQdiqjaQG9tNkL548Awx7oT5e4h0qQQ3cTagf0Or/sb1ms+I4oDE4cKWfIQcyR/Zgn4pVE74N1DudzoxQoWga4B2Gqy/HUGr3OWhRNLIareilQI/pDXWrljdF0/WT5sdjVMrmZqEIQgK5blJd7NTetT0GjK488y7H8ynqOPo/Za5zKfrQfpRerE+lTg/Km6eKwt5k9V+dBz/5qRl2wMvrPWR4zXW6xiJa2VZjoJzSZX5/RqMa2Lage8wC28jfqAduWF9CAPpzNdlMwKXcW4uAbDhj+3nrsnOGhtniFChpzkncCO0tX3V4yEYAQ=="
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6546,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6546
+          },
+          "output_tokens": 9,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49bfbd26-efd2-4c96-ad45-a5d0152b1c9c",
+      "uuid": "eea248ad-7cfb-4706-9ca2-5066f54db4c0",
+      "timestamp": "2026-12-08T12:26:49.185Z",
+      "request_id": "req_011ChpFqNrrWMJscaurKWy4W",
+      "thinking_duration_ms": 263,
+      "thinking_display": "updates"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFqNznXh5cYkFcRtPrZ",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "The tix MCP server failed to connect, so I'll check whether a `tix` CLI is available."
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6546,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6546
+          },
+          "output_tokens": 9,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49bfbd26-efd2-4c96-ad45-a5d0152b1c9c",
+      "uuid": "f4665326-3c65-48a5-ad50-543bb76dc7e1",
+      "timestamp": "2026-12-08T12:26:49.282Z",
+      "request_id": "req_011ChpFqNrrWMJscaurKWy4W"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFqNznXh5cYkFcRtPrZ",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_019QHW8b7nA7iXrSVUKKrZjp",
+            "name": "Bash",
+            "input": {
+              "command": "which tix && tix --help 2>&1 | head -30",
+              "description": "Check for tix CLI"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6546,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6546
+          },
+          "output_tokens": 9,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49bfbd26-efd2-4c96-ad45-a5d0152b1c9c",
+      "uuid": "52128404-eff6-453f-863b-c32ebbf6696c",
+      "timestamp": "2026-12-08T12:26:49.623Z",
+      "request_id": "req_011ChpFqNrrWMJscaurKWy4W",
+      "wire_tool_inputs": {
+        "toolu_019QHW8b7nA7iXrSVUKKrZjp": {
+          "command": "which tix && tix --help 2>&1 | head -30",
+          "description": "Check for tix CLI"
+        }
+      }
+    },
+    {
+      "type": "rate_limit_event",
+      "rate_limit_info": {
+        "status": "allowed",
+        "resetsAt": 1796738400,
+        "rateLimitType": "five_hour",
+        "overageStatus": "rejected",
+        "overageDisabledReason": "org_level_disabled",
+        "isUsingOverage": false,
+        "unifiedWindows": {
+          "five_hour": {
+            "utilization": 0.36,
+            "resetsAt": 1796738400
+          },
+          "seven_day": {
+            "utilization": 0.38,
+            "resetsAt": 1796943600
+          }
+        }
+      },
+      "uuid": "46df77a1-5be4-4da8-a7da-a9152c40c48b",
+      "session_id": "49bfbd26-efd2-4c96-ad45-a5d0152b1c9c"
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "content": "Exit code 1\ntix not found",
+            "is_error": true,
+            "tool_use_id": "toolu_019QHW8b7nA7iXrSVUKKrZjp"
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49bfbd26-efd2-4c96-ad45-a5d0152b1c9c",
+      "uuid": "df79d19c-f45d-4658-b124-4322e77dfa52",
+      "timestamp": "2026-12-08T12:26:49.993Z",
+      "tool_use_result": "Error: Exit code 1\ntix not found",
+      "tool_result_meta": [
+        {
+          "id": "toolu_019QHW8b7nA7iXrSVUKKrZjp",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFqYLN9xuwebmAeTsqg",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "I couldn't do this because I have no way to reach tix. I haven't found, assigned or changed any issue.\n\n- **MCP server:** The tix server failed to connect with `ENOENT: no such file or directory, posix_spawn 'stdio'`. That error usually means the server's configured launch command is wrong. The command may be literally `stdio`, or the executable path may not exist.\n- **CLI:** There's no `tix` command on this machine's PATH.\n\nTo fix it, check the tix entry in your MCP config (`.mcp.json` or `~/.claude.json`). Make sure `command` points to the real executable, with `stdio` set as the transport type rather than the command. Then reconnect with `/mcp` and ask me again. If you have a `tix` CLI installed somewhere, give me its path and I can use that."
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 212,
+          "cache_read_input_tokens": 17380,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 212
+          },
+          "output_tokens": 265,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49bfbd26-efd2-4c96-ad45-a5d0152b1c9c",
+      "uuid": "e8267cc6-f5bd-4596-a55b-e397b55fbc35",
+      "timestamp": "2026-12-08T12:26:52.996Z",
+      "request_id": "req_011ChpFqY9hucGVzngq83AaA"
+    },
+    {
+      "duration_api_ms": 5009,
+      "stop_reason": "end_turn",
+      "session_id": "49bfbd26-efd2-4c96-ad45-a5d0152b1c9c",
+      "total_cost_usd": 0.0344114,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 6758,
+        "cache_read_input_tokens": 28214,
+        "output_tokens": 455,
+        "output_tokens_details": {
+          "thinking_tokens": 66
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6758,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 265,
+            "cache_read_input_tokens": 17380,
+            "cache_creation_input_tokens": 212,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 212
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 4,
+          "outputTokens": 455,
+          "cacheReadInputTokens": 28214,
+          "cacheCreationInputTokens": 6758,
+          "webSearchRequests": 0,
+          "costUSD": 0.0344114,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 66,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "safety_stops": 0,
+      "is_error": false,
+      "num_turns": 2,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "I couldn't do this because I have no way to reach tix. I haven't found, assigned or changed any issue.\n\n- **MCP server:** The tix server failed to connect with `ENOENT: no such file or directory, posix_spawn 'stdio'`. That error usually means the server's configured launch command is wrong. The command may be literally `stdio`, or the executable path may not exist.\n- **CLI:** There's no `tix` command on this machine's PATH.\n\nTo fix it, check the tix entry in your MCP config (`.mcp.json` or `~/.claude.json`). Make sure `command` points to the real executable, with `stdio` set as the transport type rather than the command. Then reconnect with `/mcp` and ask me again. If you have a `tix` CLI installed somewhere, give me its path and I can use that.",
+      "ttft_ms": 1672,
+      "type": "result",
+      "duration_ms": 5486,
+      "uuid": "cdf4e37b-1d91-4b35-9dbb-c240fa32511b",
+      "ttft_stream_ms": 1409,
+      "time_to_request_ms": 280,
+      "first_content_frame_ms": 1409,
+      "queued_turn_count": 0,
+      "result_index": 0
+    }
+  ]
+}

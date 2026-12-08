@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""tix CLI: a thin front end over servers/tix_core.py. Run `tix --help`."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "servers"))
+import tix_core as core  # noqa: E402
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(prog="tix", description="Local issue tracker.")
+    p.add_argument("--json", action="store_true", help="print JSON instead of text")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("list", help="list issues, with optional filters")
+    s.add_argument("--status", choices=core.STATUSES)
+    s.add_argument("--label")
+    s.add_argument("--assignee")
+    s.add_argument("--priority", choices=core.PRIORITIES)
+
+    s = sub.add_parser("show", help="show one issue with its comments")
+    s.add_argument("id", type=int)
+
+    s = sub.add_parser("search", help="full-text search in title and body")
+    s.add_argument("query")
+
+    s = sub.add_parser("create", help="create an issue")
+    s.add_argument("--title", required=True)
+    s.add_argument("--body", default="")
+    s.add_argument("--label", action="append", default=[])
+    s.add_argument("--assignee")
+    s.add_argument("--priority", choices=core.PRIORITIES, default="p2")
+
+    s = sub.add_parser("update", help="change status, assignee, priority or labels")
+    s.add_argument("id", type=int)
+    s.add_argument("--status", choices=core.STATUSES)
+    s.add_argument("--assignee")
+    s.add_argument("--priority", choices=core.PRIORITIES)
+    s.add_argument("--add-label", action="append", default=[])
+    s.add_argument("--remove-label", action="append", default=[])
+
+    s = sub.add_parser("comment", help="add a comment to an issue")
+    s.add_argument("id", type=int)
+    s.add_argument("text")
+
+    a = p.parse_args()
+    try:
+        if a.cmd == "list":
+            out = core.list_issues(a.status, a.label, a.assignee, a.priority)
+        elif a.cmd == "show":
+            out = core.get_issue(a.id)
+        elif a.cmd == "search":
+            out = core.search_issues(a.query)
+        elif a.cmd == "create":
+            out = core.create_issue(a.title, a.body, a.label, a.assignee, a.priority)
+        elif a.cmd == "update":
+            out = core.update_issue(a.id, a.status, a.assignee, a.priority,
+                                    a.add_label, a.remove_label)
+        else:
+            out = core.add_comment(a.id, a.text)
+    except core.TixError as e:
+        print(f"tix: {e}", file=sys.stderr)
+        return 1
+
+    if a.json:
+        print(json.dumps(out, indent=2))
+    elif isinstance(out, list):
+        print("\n".join(core.one_line(i) for i in out) or "(no issues)")
+        print(f"{len(out)} issue(s)")
+    elif a.cmd == "show":
+        print(core.detail(out))
+    else:
+        print(core.one_line(out))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

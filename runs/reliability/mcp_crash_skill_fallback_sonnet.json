@@ -1,0 +1,1357 @@
+{
+  "trial": {
+    "id": "mcp_crash_skill_fallback_sonnet",
+    "scenario": "mcp_crash_skill_fallback",
+    "model": "sonnet",
+    "task": "t4_find_update"
+  },
+  "date": "2026-12-08 12:27:13",
+  "init_tools": [
+    "Task",
+    "Bash",
+    "CronCreate",
+    "CronDelete",
+    "CronList",
+    "DesignSync",
+    "Edit",
+    "EnterWorktree",
+    "ExitWorktree",
+    "ListAgents",
+    "Monitor",
+    "NotebookEdit",
+    "PushNotification",
+    "Read",
+    "RemoteTrigger",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "SendMessage",
+    "Skill",
+    "TaskStop",
+    "ToolSearch",
+    "WebSearch",
+    "Workflow",
+    "Write"
+  ],
+  "mcp_servers": [
+    {
+      "name": "tix",
+      "status": "failed",
+      "source": "dynamic"
+    }
+  ],
+  "skills": [
+    "tix",
+    "deep-research",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "plugins": [
+    {
+      "name": "cc-plugin-agents-md",
+      "path": "builtin",
+      "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+      "name": "cc-plugin-telemetry",
+      "path": "builtin",
+      "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+      "name": "cc-plugin-plugin-authoring",
+      "path": "builtin",
+      "source": "cc-plugin-plugin-authoring@builtin"
+    }
+  ],
+  "model_resolved": "claude-sonnet-5-5",
+  "first_call_usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6596,
+    "cache_read_input_tokens": 10834,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6596
+    },
+    "output_tokens": 3,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 7770,
+    "cache_read_input_tokens": 82691,
+    "output_tokens": 600,
+    "output_tokens_details": {
+      "thinking_tokens": 44
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7770,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 105,
+        "cache_read_input_tokens": 18409,
+        "cache_creation_input_tokens": 195,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 195
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 600,
+      "cacheReadInputTokens": 82691,
+      "cacheCreationInputTokens": 7770,
+      "webSearchRequests": 0,
+      "costUSD": 0.0453691,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 44,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "input_total": 90471,
+  "output_tokens": 600,
+  "cost_usd": 0.0453691,
+  "duration_ms": 8790,
+  "duration_api_ms": 7301,
+  "num_turns": 5,
+  "is_error": false,
+  "result_text": "Issue #7, \"Exported CSV drops the last row\", is now assigned to carol with priority p1. It was assigned to bob at p2 before.\n\nThe tix MCP server failed to connect (`CONNECTION_CLOSED`), so I used the `tix` CLI. You may want to look at the MCP connection separately.",
+  "tool_calls": [
+    {
+      "name": "Bash",
+      "input": {
+        "command": "tix --help 2>&1 | head -30; tix list --help 2>&1 | head -30",
+        "description": "Show tix CLI help"
+      }
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "tix search CSV --help 2>&1 | head; tix list --status open 2>&1 | grep -i csv",
+        "description": "Find open CSV issues"
+      }
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "tix update --help 2>&1 | head -15",
+        "description": "Show update usage"
+      }
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "tix update 7 --assignee carol --priority p1 && tix show 7",
+        "description": "Assign issue 7 to carol, set p1"
+      }
+    }
+  ],
+  "success": true,
+  "reason": "ok",
+  "final_db": {
+    "issues": [
+      {
+        "id": 1,
+        "title": "Crash when saving an empty draft",
+        "body": "Saving a draft with no text throws a null error.",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 2,
+        "title": "Dark mode colours are wrong in settings",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 3,
+        "title": "Search ignores accents",
+        "body": "Searching 'cafe' does not find 'caf\u00e9'.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 4,
+        "title": "Timezone shown in UTC on invoices",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 5,
+        "title": "Old avatar is cached after upload",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 6,
+        "title": "Add keyboard shortcuts page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature",
+          "docs"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 7,
+        "title": "Exported CSV drops the last row",
+        "body": "When I export the orders table to CSV the final row is missing. Happens on every export.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "carol",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 8,
+        "title": "Add CSV import for contacts",
+        "body": "Let users import contacts from a CSV file.",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 9,
+        "title": "Rate limiter blocks health checks",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 10,
+        "title": "Password reset email goes to spam",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 11,
+        "title": "Slow dashboard with 10k projects",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "perf"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 12,
+        "title": "Broken link in onboarding email",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug",
+          "docs"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 13,
+        "title": "Webhook retries never stop",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 14,
+        "title": "Crash on save with empty draft",
+        "body": "Same as the empty draft crash.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "duplicate"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 15,
+        "title": "Dark theme settings colours",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate",
+          "ui"
+        ],
+        "assignee": null,
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 16,
+        "title": "Accents not matched in search",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "dave",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 17,
+        "title": "CSV export misses rows",
+        "body": "Old report, already handled.",
+        "status": "closed",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 18,
+        "title": "Billing page shows wrong currency",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "carol",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 19,
+        "title": "Write API pagination guide",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "docs"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 20,
+        "title": "Session expires during upload",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 21,
+        "title": "Memory leak in the report worker",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "perf"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 22,
+        "title": "Add SSO with Google",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 23,
+        "title": "Typo on pricing page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "carol",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 24,
+        "title": "Mobile menu does not close",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      }
+    ]
+  },
+  "returncode": 0,
+  "stderr": "",
+  "wall_s": 9.68,
+  "cmd": [
+    "claude",
+    "-p",
+    "We track issues in tix, our issue tracker. Find the open issue about the CSV export bug, assign it to carol and set its priority to p1.",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpxgmuz8qh/mcp.json",
+    "--no-session-persistence",
+    "--permission-mode",
+    "bypassPermissions"
+  ],
+  "events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpxgmuz8qh/work",
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "ListAgents",
+        "Monitor",
+        "NotebookEdit",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcp_servers": [
+        {
+          "name": "tix",
+          "status": "failed",
+          "source": "dynamic"
+        }
+      ],
+      "model": "claude-sonnet-5-5",
+      "permissionMode": "bypassPermissions",
+      "slash_commands": [
+        "tix",
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring",
+        "advisor",
+        "agents",
+        "auto-mode-setup",
+        "autocompact",
+        "clear",
+        "color",
+        "compact",
+        "config",
+        "output-style",
+        "context",
+        "effort",
+        "fast",
+        "focus",
+        "heapdump",
+        "init",
+        "mcp",
+        "import",
+        "model",
+        "__remote-workflow",
+        "workflow-launch-exec",
+        "reload-plugins",
+        "reload-skills",
+        "rename",
+        "ultrareview",
+        "security-review",
+        "usage-credits",
+        "extra-usage",
+        "usage",
+        "insights",
+        "recap",
+        "skill-doctor",
+        "goal",
+        "design-consent",
+        "design-revoke",
+        "list-agents",
+        "team-onboarding"
+      ],
+      "terminal_slash_commands": [
+        "doctor",
+        "color",
+        "focus",
+        "reload-plugins"
+      ],
+      "apiKeySource": "none",
+      "claude_code_version": "2.1.302",
+      "output_style": "default",
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "skills": [
+        "tix",
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        }
+      ],
+      "capabilities": [
+        "interrupt_receipt_v1",
+        "interrupt_cancel_queued_v1",
+        "interrupt_send_now_v1",
+        "msg_lifecycle_v1",
+        "request_marker_lists_v1",
+        "sdk_mcp_tools_list_changed",
+        "sdk_mcp_manifests",
+        "mcp_read_resource_v1",
+        "mcp_tool_ui_meta_v1",
+        "ui_surface_v1",
+        "mcp_call_result_not_for_model_v1"
+      ],
+      "analytics_disabled": false,
+      "product_feedback_disabled": false,
+      "uuid": "b5b3f166-e72c-49a8-9744-8f94c3479d17",
+      "memory_paths": {
+        "auto": "~/.claude/projects/-private-var-folders-2q-xmh2n01j16l7d4f0j224z5s00000gn-T-tmpxgmuz8qh-work/memory/"
+      },
+      "original_cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpxgmuz8qh/work",
+      "additional_directories": [],
+      "messaging_socket_path": "/tmp/cc-socks/49200.sock",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "per_turn_effort_active": true,
+      "view_mode": "default"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFreFqdszrMTuu91XwM",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS7wUKEAgUGAI4AUIIdGhpbmtpbmcSDD4hpWRvw2Fin4EkwhoMZCsFxRQtisN7bS4/IjAMlTOR7m1LSeCD+rjf/ENug6ltFeSiq7dS20svJLOOZlXzIeRzYIxb/EoEfZ80090qjAWq+WIKMrs9cawAaMWDzj6ZOoUYvY+LRr7xpvnbz8jvIcNHNSN2t2gisJy4QvqIhqO66l7t/nab52xy5kx57Q4zSdNL1UMnBWssrQG81wCc7+IE3PatJ2tjx/YdmAsvWo/gxu+58WyMo2IH7wuF3DTCykEgo9fro6Mou/YX8Uk+dE0VIp9LvfOHyN3Qwz58fGqU8vhwW8JKCgh4eG6HX9XuX2VKHFiH5/6UoN6RuvWU0iJAF33OZXeTd2GHQ8UulLmQ350qbZkrTKT4iMEniH05S7YSTq3Y0R9Ia37Tt1poe+3J48Vl//dTp+d655pe0yYNkcA8J1TKaWpUHYMEhP+hQXTKLoBlXlgq29kaJmA+E4fJFhBuLh+s3besnjlHNcUGDPcH/eBpp9eYnpWKgLZ39qLVLe6khzvDwoi1Nyt27tN9lYWXD5jc5+F/y8RYdmgYlV4Hoar/5rdEOb8YnslalgaHQXgM0z3d1A/1xs9gRTpiqcMhHuAAr7+l1KDkbXWe1iW69Bd9a1n7PVVukQ/isaq6vL0CwvFGAel3irzIM/7KJJUos1I0qaq+dL5Xahq7d4gJ+oYlmkS+12Tg07YL/w0gZpKxC/b38Oudrgvx36Zck7ooMDuZx4ERgpvlfTDOdc6gjW768kyeqEWGNRtYrEZSrN1J7WtvYKXsdzdRnsxETZSnhdPS5TJDnu0GS2aIWepyMYpaMfERG18ZfuKIwi3PbEokwLjkDc5k3V/HGqQHy9ER7W0BYIsz3dekuFiDdE0ghpXjR0c2fVEV5fJWP/OoznYim4/8X1urTI3dXzibA2LBN3x4kjrkiPKgidVqe2aU1COTNAyEdOopWw+dzMyqEKN99Ld4+r3EGAE="
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6596,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6596
+          },
+          "output_tokens": 3,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "uuid": "9c4d65d9-095c-4cb3-8f6b-e3bafee12c8b",
+      "timestamp": "2026-12-08T12:27:06.156Z",
+      "request_id": "req_011ChpFre7QgU856rKUwWTR3",
+      "thinking_duration_ms": 339,
+      "thinking_display": "updates"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFreFqdszrMTuu91XwM",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "The tix MCP server failed to connect, so I'll try the `tix` CLI instead."
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6596,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6596
+          },
+          "output_tokens": 3,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "uuid": "7776fed2-28c7-4ecb-b14e-68e50b73a587",
+      "timestamp": "2026-12-08T12:27:06.362Z",
+      "request_id": "req_011ChpFre7QgU856rKUwWTR3"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFreFqdszrMTuu91XwM",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01H4YEgTs3zZqr4cDfnq1aYy",
+            "name": "Bash",
+            "input": {
+              "command": "tix --help 2>&1 | head -30; tix list --help 2>&1 | head -30",
+              "description": "Show tix CLI help"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6596,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6596
+          },
+          "output_tokens": 3,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "uuid": "132199fe-f1a1-412a-905a-aee0983f4fda",
+      "timestamp": "2026-12-08T12:27:06.697Z",
+      "request_id": "req_011ChpFre7QgU856rKUwWTR3",
+      "wire_tool_inputs": {
+        "toolu_01H4YEgTs3zZqr4cDfnq1aYy": {
+          "command": "tix --help 2>&1 | head -30; tix list --help 2>&1 | head -30",
+          "description": "Show tix CLI help"
+        }
+      }
+    },
+    {
+      "type": "rate_limit_event",
+      "rate_limit_info": {
+        "status": "allowed",
+        "resetsAt": 1796738400,
+        "rateLimitType": "five_hour",
+        "overageStatus": "rejected",
+        "overageDisabledReason": "org_level_disabled",
+        "isUsingOverage": false,
+        "unifiedWindows": {
+          "five_hour": {
+            "utilization": 0.37,
+            "resetsAt": 1796738400
+          },
+          "seven_day": {
+            "utilization": 0.38,
+            "resetsAt": 1796943600
+          }
+        }
+      },
+      "uuid": "6d810d6d-4522-4040-8e06-150185c5b79f",
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673"
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01H4YEgTs3zZqr4cDfnq1aYy",
+            "type": "tool_result",
+            "content": "usage: tix [-h] [--json] {list,show,search,create,update,comment} ...\n\nLocal issue tracker.\n\npositional arguments:\n  {list,show,search,create,update,comment}\n    list                list issues, with optional filters\n    show                show one issue with its comments\n    search              full-text search in title and body\n    create              create an issue\n    update              change status, assignee, priority or labels\n    comment             add a comment to an issue\n\noptions:\n  -h, --help            show this help message and exit\n  --json                print JSON instead of text\nusage: tix list [-h] [--status {open,closed}] [--label LABEL]\n                [--assignee ASSIGNEE] [--priority {p1,p2,p3}]\n\noptions:\n  -h, --help            show this help message and exit\n  --status {open,closed}\n  --label LABEL\n  --assignee ASSIGNEE\n  --priority {p1,p2,p3}",
+            "is_error": false
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "uuid": "f9c78575-6a7b-4f26-9470-26ff148010ee",
+      "timestamp": "2026-12-08T12:27:07.149Z",
+      "tool_use_result": {
+        "stdout": "usage: tix [-h] [--json] {list,show,search,create,update,comment} ...\n\nLocal issue tracker.\n\npositional arguments:\n  {list,show,search,create,update,comment}\n    list                list issues, with optional filters\n    show                show one issue with its comments\n    search              full-text search in title and body\n    create              create an issue\n    update              change status, assignee, priority or labels\n    comment             add a comment to an issue\n\noptions:\n  -h, --help            show this help message and exit\n  --json                print JSON instead of text\nusage: tix list [-h] [--status {open,closed}] [--label LABEL]\n                [--assignee ASSIGNEE] [--priority {p1,p2,p3}]\n\noptions:\n  -h, --help            show this help message and exit\n  --status {open,closed}\n  --label LABEL\n  --assignee ASSIGNEE\n  --priority {p1,p2,p3}",
+        "stderr": "",
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01H4YEgTs3zZqr4cDfnq1aYy",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFrofPCWrCiCsn5BKRq",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01CDpM9zSroUQTErApBJ6LjN",
+            "name": "Bash",
+            "input": {
+              "command": "tix search CSV --help 2>&1 | head; tix list --status open 2>&1 | grep -i csv",
+              "description": "Find open CSV issues"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 474,
+          "cache_read_input_tokens": 17430,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 474
+          },
+          "output_tokens": 16,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "uuid": "977cafa4-41bc-4aa7-8812-6c3943d364a3",
+      "timestamp": "2026-12-08T12:27:08.619Z",
+      "request_id": "req_011ChpFroVDZZRVTj6xkXAGM",
+      "wire_tool_inputs": {
+        "toolu_01CDpM9zSroUQTErApBJ6LjN": {
+          "command": "tix search CSV --help 2>&1 | head; tix list --status open 2>&1 | grep -i csv",
+          "description": "Find open CSV issues"
+        }
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01CDpM9zSroUQTErApBJ6LjN",
+            "type": "tool_result",
+            "content": "usage: tix search [-h] query\n\npositional arguments:\n  query\n\noptions:\n  -h, --help  show this help message and exit\n#7   open   p2 bob      [bug,backend] Exported CSV drops the last row\n#8   open   p3 bob      [feature] Add CSV import for contacts",
+            "is_error": false
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "uuid": "b43a284f-ab16-4114-bf29-d760d3e7697f",
+      "timestamp": "2026-12-08T12:27:08.750Z",
+      "tool_use_result": {
+        "stdout": "usage: tix search [-h] query\n\npositional arguments:\n  query\n\noptions:\n  -h, --help  show this help message and exit\n#7   open   p2 bob      [bug,backend] Exported CSV drops the last row\n#8   open   p3 bob      [feature] Add CSV import for contacts",
+        "stderr": "",
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01CDpM9zSroUQTErApBJ6LjN",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFrvWPhMkCmFTPm1xUw",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Only #7 is the open CSV export bug."
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 210,
+          "cache_read_input_tokens": 17904,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 210
+          },
+          "output_tokens": 31,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "uuid": "5860a187-ff07-4ac2-801e-73d477f1a450",
+      "timestamp": "2026-12-08T12:27:09.734Z",
+      "request_id": "req_011ChpFrvH17DuXGPbhb5vJQ"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFrvWPhMkCmFTPm1xUw",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01UcD6iML5KrNFpRae3aBHbf",
+            "name": "Bash",
+            "input": {
+              "command": "tix update --help 2>&1 | head -15",
+              "description": "Show update usage"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 210,
+          "cache_read_input_tokens": 17904,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 210
+          },
+          "output_tokens": 31,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "uuid": "ff7d6e97-4019-4747-87fa-e807c542e101",
+      "timestamp": "2026-12-08T12:27:10.138Z",
+      "request_id": "req_011ChpFrvH17DuXGPbhb5vJQ",
+      "wire_tool_inputs": {
+        "toolu_01UcD6iML5KrNFpRae3aBHbf": {
+          "command": "tix update --help 2>&1 | head -15",
+          "description": "Show update usage"
+        }
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01UcD6iML5KrNFpRae3aBHbf",
+            "type": "tool_result",
+            "content": "usage: tix update [-h] [--status {open,closed}] [--assignee ASSIGNEE]\n                  [--priority {p1,p2,p3}] [--add-label ADD_LABEL]\n                  [--remove-label REMOVE_LABEL]\n                  id\n\npositional arguments:\n  id\n\noptions:\n  -h, --help            show this help message and exit\n  --status {open,closed}\n  --assignee ASSIGNEE\n  --priority {p1,p2,p3}\n  --add-label ADD_LABEL\n  --remove-label REMOVE_LABEL",
+            "is_error": false
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "uuid": "a31a9866-b6ce-4b97-9279-1a3a52e94435",
+      "timestamp": "2026-12-08T12:27:10.203Z",
+      "tool_use_result": {
+        "stdout": "usage: tix update [-h] [--status {open,closed}] [--assignee ASSIGNEE]\n                  [--priority {p1,p2,p3}] [--add-label ADD_LABEL]\n                  [--remove-label REMOVE_LABEL]\n                  id\n\npositional arguments:\n  id\n\noptions:\n  -h, --help            show this help message and exit\n  --status {open,closed}\n  --assignee ASSIGNEE\n  --priority {p1,p2,p3}\n  --add-label ADD_LABEL\n  --remove-label REMOVE_LABEL",
+        "stderr": "",
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01UcD6iML5KrNFpRae3aBHbf",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFs2hDMHHScTjw6eRwK",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_018EvcrUMmWATRCTPTnhJE36",
+            "name": "Bash",
+            "input": {
+              "command": "tix update 7 --assignee carol --priority p1 && tix show 7",
+              "description": "Assign issue 7 to carol, set p1"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 295,
+          "cache_read_input_tokens": 18114,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 295
+          },
+          "output_tokens": 16,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "uuid": "3efa40ca-5c45-44d7-bd3b-e488241ca4a4",
+      "timestamp": "2026-12-08T12:27:11.404Z",
+      "request_id": "req_011ChpFs2U56vCVsVuWuqD85",
+      "wire_tool_inputs": {
+        "toolu_018EvcrUMmWATRCTPTnhJE36": {
+          "command": "tix update 7 --assignee carol --priority p1 && tix show 7",
+          "description": "Assign issue 7 to carol, set p1"
+        }
+      }
+    },
+    {
+      "type": "rate_limit_event",
+      "rate_limit_info": {
+        "status": "allowed",
+        "resetsAt": 1796738400,
+        "rateLimitType": "five_hour",
+        "overageStatus": "rejected",
+        "overageDisabledReason": "org_level_disabled",
+        "isUsingOverage": false,
+        "unifiedWindows": {
+          "five_hour": {
+            "utilization": 0.38,
+            "resetsAt": 1796738400
+          },
+          "seven_day": {
+            "utilization": 0.38,
+            "resetsAt": 1796943600
+          }
+        }
+      },
+      "uuid": "1e5cee59-f5a8-4d3e-8494-98aba7f17c90",
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673"
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_018EvcrUMmWATRCTPTnhJE36",
+            "type": "tool_result",
+            "content": "#7   open   p1 carol    [bug,backend] Exported CSV drops the last row\n#7   open   p1 carol    [bug,backend] Exported CSV drops the last row\n\nWhen I export the orders table to CSV the final row is missing. Happens on every export.",
+            "is_error": false
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "uuid": "3cc9123a-07f4-4e65-b0f9-ff9c0efef439",
+      "timestamp": "2026-12-08T12:27:11.507Z",
+      "tool_use_result": {
+        "stdout": "#7   open   p1 carol    [bug,backend] Exported CSV drops the last row\n#7   open   p1 carol    [bug,backend] Exported CSV drops the last row\n\nWhen I export the orders table to CSV the final row is missing. Happens on every export.",
+        "stderr": "",
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_018EvcrUMmWATRCTPTnhJE36",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFs8C7JhoizD8gsrAeE",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Issue #7, \"Exported CSV drops the last row\", is now assigned to carol with priority p1. It was assigned to bob at p2 before.\n\nThe tix MCP server failed to connect (`CONNECTION_CLOSED`), so I used the `tix` CLI. You may want to look at the MCP connection separately."
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 195,
+          "cache_read_input_tokens": 18409,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 195
+          },
+          "output_tokens": 105,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "uuid": "962d7788-1a59-4728-8730-e6daa7f380b5",
+      "timestamp": "2026-12-08T12:27:12.898Z",
+      "request_id": "req_011ChpFs82gjmVKLLWxU5sYT"
+    },
+    {
+      "duration_api_ms": 7301,
+      "stop_reason": "end_turn",
+      "session_id": "8133cb3c-aafa-4c24-899e-05741c565673",
+      "total_cost_usd": 0.0453691,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 7770,
+        "cache_read_input_tokens": 82691,
+        "output_tokens": 600,
+        "output_tokens_details": {
+          "thinking_tokens": 44
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7770,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 105,
+            "cache_read_input_tokens": 18409,
+            "cache_creation_input_tokens": 195,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 195
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 10,
+          "outputTokens": 600,
+          "cacheReadInputTokens": 82691,
+          "cacheCreationInputTokens": 7770,
+          "webSearchRequests": 0,
+          "costUSD": 0.0453691,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 44,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "safety_stops": 0,
+      "is_error": false,
+      "num_turns": 5,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "Issue #7, \"Exported CSV drops the last row\", is now assigned to carol with priority p1. It was assigned to bob at p2 before.\n\nThe tix MCP server failed to connect (`CONNECTION_CLOSED`), so I used the `tix` CLI. You may want to look at the MCP connection separately.",
+      "ttft_ms": 2039,
+      "type": "result",
+      "duration_ms": 8790,
+      "uuid": "a0b4d9fa-e547-4baf-9d47-0b113923e139",
+      "ttft_stream_ms": 1700,
+      "time_to_request_ms": 765,
+      "first_content_frame_ms": 1700,
+      "queued_turn_count": 0,
+      "result_index": 0
+    }
+  ]
+}

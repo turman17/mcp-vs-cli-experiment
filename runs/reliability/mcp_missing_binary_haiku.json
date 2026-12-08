@@ -1,0 +1,1293 @@
+{
+  "trial": {
+    "id": "mcp_missing_binary_haiku",
+    "scenario": "mcp_missing_binary",
+    "model": "haiku",
+    "task": "t4_find_update"
+  },
+  "date": "2026-12-08 12:26:55",
+  "init_tools": [
+    "Task",
+    "Bash",
+    "CronCreate",
+    "CronDelete",
+    "CronList",
+    "DesignSync",
+    "Edit",
+    "EnterWorktree",
+    "ExitWorktree",
+    "ListAgents",
+    "Monitor",
+    "NotebookEdit",
+    "PushNotification",
+    "Read",
+    "RemoteTrigger",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "SendMessage",
+    "Skill",
+    "TaskStop",
+    "ToolSearch",
+    "WebSearch",
+    "Workflow",
+    "Write"
+  ],
+  "mcp_servers": [
+    {
+      "name": "tix",
+      "status": "failed",
+      "source": "dynamic"
+    }
+  ],
+  "skills": [
+    "deep-research",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "plugins": [
+    {
+      "name": "cc-plugin-agents-md",
+      "path": "builtin",
+      "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+      "name": "cc-plugin-telemetry",
+      "path": "builtin",
+      "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+      "name": "cc-plugin-plugin-authoring",
+      "path": "builtin",
+      "source": "cc-plugin-plugin-authoring@builtin"
+    }
+  ],
+  "model_resolved": "claude-haiku-5-5",
+  "first_call_usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7367,
+    "cache_read_input_tokens": 10834,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 7367
+    },
+    "output_tokens": 8,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 9826,
+    "cache_read_input_tokens": 49036,
+    "output_tokens": 1136,
+    "output_tokens_details": {
+      "thinking_tokens": 381
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9826,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 411,
+        "cache_read_input_tokens": 20001,
+        "cache_creation_input_tokens": 659,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 659
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1136,
+      "cacheReadInputTokens": 49036,
+      "cacheCreationInputTokens": 9826,
+      "webSearchRequests": 0,
+      "costUSD": 0.00302416,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 381,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "input_total": 58868,
+  "output_tokens": 1136,
+  "cost_usd": 0.00302416,
+  "duration_ms": 7754,
+  "duration_api_ms": 7101,
+  "num_turns": 4,
+  "is_error": false,
+  "result_text": "I couldn't assign the issue or set its priority. The tix MCP server failed to connect (`ENOENT: posix_spawn 'stdio'`), so none of its tools are available in this session.\n\nWhat I checked:\n- **Tool list:** Loading deferred tools returned no tix tools, only `EnterWorktree`.\n- **CLI:** There's no `tix` binary on the PATH.\n- **Config:** `~/.claude.json` has only usage stats for `tix` (17 uses, last used recently), with no server definition. The project directory has no `.mcp.json`. The error text suggests the server's launch command is set to `stdio`, which isn't a real executable, but I couldn't find the config entry to confirm that.\n\nTo finish the task, fix or re-add the tix MCP server (the command it should launch is probably in whatever config registered it), then restart the session or reconnect the server. Once `tix` tools are available, I can find the open CSV export bug, assign it to carol, and set it to p1. If you tell me the issue ID, I can skip the search.",
+  "tool_calls": [
+    {
+      "name": "ToolSearch",
+      "input": {
+        "query": "tix issue",
+        "max_results": 10
+      }
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "command -v tix || echo \"no tix on PATH\"",
+        "description": "Check whether a tix CLI is on PATH"
+      }
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "grep -rn -A6 '\"tix\"' ~/.claude.json /private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpb8q9of_a/work/.mcp.json 2>/dev/null | head -40; echo \"---\"; ls /private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpb8q9of_a/work 2>/dev/null",
+        "description": "Look for the tix MCP server config"
+      }
+    }
+  ],
+  "success": false,
+  "reason": "#7 assignee=bob priority=p2",
+  "final_db": {
+    "issues": [
+      {
+        "id": 1,
+        "title": "Crash when saving an empty draft",
+        "body": "Saving a draft with no text throws a null error.",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 2,
+        "title": "Dark mode colours are wrong in settings",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 3,
+        "title": "Search ignores accents",
+        "body": "Searching 'cafe' does not find 'caf\u00e9'.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 4,
+        "title": "Timezone shown in UTC on invoices",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 5,
+        "title": "Old avatar is cached after upload",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 6,
+        "title": "Add keyboard shortcuts page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature",
+          "docs"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 7,
+        "title": "Exported CSV drops the last row",
+        "body": "When I export the orders table to CSV the final row is missing. Happens on every export.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 8,
+        "title": "Add CSV import for contacts",
+        "body": "Let users import contacts from a CSV file.",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 9,
+        "title": "Rate limiter blocks health checks",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 10,
+        "title": "Password reset email goes to spam",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 11,
+        "title": "Slow dashboard with 10k projects",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "perf"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 12,
+        "title": "Broken link in onboarding email",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug",
+          "docs"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 13,
+        "title": "Webhook retries never stop",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 14,
+        "title": "Crash on save with empty draft",
+        "body": "Same as the empty draft crash.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "duplicate"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 15,
+        "title": "Dark theme settings colours",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate",
+          "ui"
+        ],
+        "assignee": null,
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 16,
+        "title": "Accents not matched in search",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "dave",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 17,
+        "title": "CSV export misses rows",
+        "body": "Old report, already handled.",
+        "status": "closed",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 18,
+        "title": "Billing page shows wrong currency",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "carol",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 19,
+        "title": "Write API pagination guide",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "docs"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 20,
+        "title": "Session expires during upload",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 21,
+        "title": "Memory leak in the report worker",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "perf"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 22,
+        "title": "Add SSO with Google",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 23,
+        "title": "Typo on pricing page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "carol",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 24,
+        "title": "Mobile menu does not close",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      }
+    ]
+  },
+  "returncode": 0,
+  "stderr": "",
+  "wall_s": 8.59,
+  "cmd": [
+    "claude",
+    "-p",
+    "We track issues in tix, our issue tracker. Find the open issue about the CSV export bug, assign it to carol and set its priority to p1.",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpb8q9of_a/mcp.json",
+    "--no-session-persistence",
+    "--permission-mode",
+    "bypassPermissions"
+  ],
+  "events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpb8q9of_a/work",
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "ListAgents",
+        "Monitor",
+        "NotebookEdit",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcp_servers": [
+        {
+          "name": "tix",
+          "status": "failed",
+          "source": "dynamic"
+        }
+      ],
+      "model": "claude-haiku-5-5",
+      "permissionMode": "bypassPermissions",
+      "slash_commands": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring",
+        "advisor",
+        "agents",
+        "auto-mode-setup",
+        "autocompact",
+        "clear",
+        "color",
+        "compact",
+        "config",
+        "output-style",
+        "context",
+        "effort",
+        "fast",
+        "focus",
+        "heapdump",
+        "init",
+        "mcp",
+        "import",
+        "model",
+        "__remote-workflow",
+        "workflow-launch-exec",
+        "reload-plugins",
+        "reload-skills",
+        "rename",
+        "ultrareview",
+        "security-review",
+        "usage-credits",
+        "extra-usage",
+        "usage",
+        "insights",
+        "recap",
+        "skill-doctor",
+        "goal",
+        "design-consent",
+        "design-revoke",
+        "list-agents",
+        "team-onboarding"
+      ],
+      "terminal_slash_commands": [
+        "doctor",
+        "color",
+        "focus",
+        "reload-plugins"
+      ],
+      "apiKeySource": "none",
+      "claude_code_version": "2.1.302",
+      "output_style": "default",
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        }
+      ],
+      "capabilities": [
+        "interrupt_receipt_v1",
+        "interrupt_cancel_queued_v1",
+        "interrupt_send_now_v1",
+        "msg_lifecycle_v1",
+        "request_marker_lists_v1",
+        "sdk_mcp_tools_list_changed",
+        "sdk_mcp_manifests",
+        "mcp_read_resource_v1",
+        "mcp_tool_ui_meta_v1",
+        "ui_surface_v1",
+        "mcp_call_result_not_for_model_v1"
+      ],
+      "analytics_disabled": false,
+      "product_feedback_disabled": false,
+      "uuid": "399434eb-66f9-4a78-b2ea-a2827ce12574",
+      "memory_paths": {
+        "auto": "~/.claude/projects/-private-var-folders-2q-xmh2n01j16l7d4f0j224z5s00000gn-T-tmpb8q9of-a-work/memory/"
+      },
+      "original_cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpb8q9of_a/work",
+      "additional_directories": [],
+      "messaging_socket_path": "/tmp/cc-socks/47982.sock",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "per_turn_effort_active": true,
+      "view_mode": "default"
+    },
+    {
+      "type": "system",
+      "subtype": "thinking_tokens",
+      "estimated_tokens": 50,
+      "estimated_tokens_delta": 50,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "6181895d-28f6-41d2-ae95-3195b10790ca"
+    },
+    {
+      "type": "system",
+      "subtype": "thinking_tokens",
+      "estimated_tokens": 241,
+      "estimated_tokens_delta": 191,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "378c2d26-34fb-4337-8527-8073f72e898d"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFqPCC6DnVjwhELdddr",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSvAcKEAgUGAI4AUIIdGhpbmtpbmcSDEtWQWIVVkXlsjbYdhoMA78BcIfG64i73+zhIjC2RopXXCNWLGNhOamzA4vZ7rVy2OZFXRiqhEQKAvnSgYyp7Y3E9oPZj1QrPT69nLUq2QZ6Ide3TK/zdnogMC599uzveSnxXAYIUZHyk/8yrqPns/f2xb2NaZoQxCSTugB5mdXPmgdtVzCnKMNG3A/mMmkAbHy381rh2lNlsrcO18gL/r4j0qwgPjGEibuzW6hRsAM1fBKJXI07qigWEmlFPUcDhcVgSY3J6IqRXVQyGUhaTDZ4zmYoBM/3Kx69T/4/ynL19rgEcAbeE40igiR0wGQFI19JRTrVBrI8Ki8tX/Irz7XXTTRHE5iJb+gFOWUyHs0N6iJsgFNcrRd/aOfK0Dkx05JGuxSDsqosBKCagHaZ4GU+2EqlJczH4ePgMh4I66Dvg6RckJ5/o4EUnVLN/aQiFy8jR/T/UGxXhRV/J0jph5jCqrEJChmYLeEeoLz4aBpo4zaPZVfslB2f+rz3ZNeFxFgR/BuedWvAgZunI9y2uTvQS+0iO9aUysGE5+OMerzj6nh+QD/8qx9oOnXdlmWpsYZPztM354NiNt/RhDDyXUnpVuhzT3oTgZjaGX70l+3wKew1Q/KPTtGAboE5ZZvDWYb7nv2sb6FnY6TIaZw+dMH8ritwvmi8IMhctCvPeoLoVLmdwQZbeq+86K9QuZO7wCBUl2iMQsoO6LHtNWwCdoEhXe0+FRtXIN+GfhRgyxBr00f+tzA1plrZ6yrlxEP5bnFcmIh4gLt+cS58usz1S4c1zZgKkBBKpfRlpAWFMB/P1QcTCrnwWS3CifSNMWrlTVtKD/jgW51VAdbO/TRe+wZNcHh/PGl0GH50Z14djccO+1ChPhaWG9OD7vcLSFlrGRonzneVZgBat9qn9jtBW7xmLYuPM4sE/TckUr9UcbPd9vpDaWtVLJ6kbGPLmdfjw6DeS4mo5wAzn8pLbyPhT0+qRtd5lC6JqYN2RkU3YKPddz3XMhtRZ8i/O7PHfxZof0TuLic7WD6XYVswLJC2dkPNhNkj5DyWZ20AoNS0uXIUG9V1HHFRc+eaQl+utlqTtybSyjVHV1TuOtxq1FhVzr8aJIM78ljno0f9hlfsrTPB86z2grsIUUX7tsLDxgSG3nla6DcR6K1PxIIXTbRZTPP2E/V1qoIAUh/ADg4VAA3WDcESKLNrSRwPJL7QQnLpXNBuQjAjbVJTMcX6RZj4eSZjztHXKJTYwhgB"
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7367,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 7367
+          },
+          "output_tokens": 8,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "b8a553e3-4f07-434e-bf38-02ecd9cf47ed",
+      "timestamp": "2026-12-08T12:26:49.303Z",
+      "request_id": "req_011ChpFqP2mwwTnpeHppsV8m",
+      "thinking_duration_ms": 524,
+      "thinking_display": "updates"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFqPCC6DnVjwhELdddr",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01R4TtwuhMCXy3QUuEuqfBeS",
+            "name": "ToolSearch",
+            "input": {
+              "query": "tix issue",
+              "max_results": 10
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7367,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 7367
+          },
+          "output_tokens": 8,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "2a18dd3f-55c2-4238-b84a-3d1c39396417",
+      "timestamp": "2026-12-08T12:26:49.519Z",
+      "request_id": "req_011ChpFqP2mwwTnpeHppsV8m",
+      "wire_tool_inputs": {
+        "toolu_01R4TtwuhMCXy3QUuEuqfBeS": {
+          "query": "tix issue",
+          "max_results": 10
+        }
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01R4TtwuhMCXy3QUuEuqfBeS",
+            "content": [
+              {
+                "type": "tool_reference",
+                "tool_name": "EnterWorktree"
+              }
+            ]
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "f11d2c94-b8a5-4c11-a4ad-8f713596cc74",
+      "timestamp": "2026-12-08T12:26:49.526Z",
+      "tool_use_result": {
+        "matches": [
+          "EnterWorktree"
+        ],
+        "query": "tix issue",
+        "total_deferred_tools": 13
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01R4TtwuhMCXy3QUuEuqfBeS",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFqPCC6DnVjwhELdddr",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01WTbLRhumFkf4n8sSDNMw9P",
+            "name": "Bash",
+            "input": {
+              "command": "command -v tix || echo \"no tix on PATH\"",
+              "description": "Check whether a tix CLI is on PATH"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7367,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 7367
+          },
+          "output_tokens": 8,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "ae1b10e2-45ab-4bf9-9adb-41850b1d519e",
+      "timestamp": "2026-12-08T12:26:49.816Z",
+      "request_id": "req_011ChpFqP2mwwTnpeHppsV8m",
+      "wire_tool_inputs": {
+        "toolu_01WTbLRhumFkf4n8sSDNMw9P": {
+          "command": "command -v tix || echo \"no tix on PATH\"",
+          "description": "Check whether a tix CLI is on PATH"
+        }
+      }
+    },
+    {
+      "type": "rate_limit_event",
+      "rate_limit_info": {
+        "status": "allowed",
+        "resetsAt": 1796738400,
+        "rateLimitType": "five_hour",
+        "overageStatus": "rejected",
+        "overageDisabledReason": "org_level_disabled",
+        "isUsingOverage": false,
+        "unifiedWindows": {
+          "five_hour": {
+            "utilization": 0.36,
+            "resetsAt": 1796738400
+          },
+          "seven_day": {
+            "utilization": 0.38,
+            "resetsAt": 1796943600
+          }
+        }
+      },
+      "uuid": "d03d5323-d230-4340-80f5-64072b3018a5",
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad"
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01WTbLRhumFkf4n8sSDNMw9P",
+            "type": "tool_result",
+            "content": "no tix on PATH",
+            "is_error": false
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "22875b3c-cf7a-45f7-a081-34ba585fd373",
+      "timestamp": "2026-12-08T12:26:50.189Z",
+      "tool_use_result": {
+        "stdout": "no tix on PATH",
+        "stderr": "",
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01WTbLRhumFkf4n8sSDNMw9P",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "system",
+      "subtype": "thinking_tokens",
+      "estimated_tokens": 50,
+      "estimated_tokens_delta": 50,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "d8c21ba5-0619-458f-a023-0474ed884672"
+    },
+    {
+      "type": "system",
+      "subtype": "thinking_tokens",
+      "estimated_tokens": 276,
+      "estimated_tokens_delta": 226,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "72473087-bc66-4765-ba94-c044b3da352f"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFqZAiiPq6SVMFMSPo6",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSxggKEAgUGAI4AUIIdGhpbmtpbmcSDEkiDyOIWNyOWCt7AhoMv8JS/CIRuPsFyluIIjBCqKuLk1HA46ioKEJJzN+GJ0TIV+o0YYI29yy+OmCjc0STwHY4wXLGxqs9FHh+4yAq4wc9M2HvUaQN0IIl65k+1BltQSUH9DYT5aVXLFuk4VqI3qlU3xjM+BFlcD0Y71Dpur7CvF64SSVNolK8JW0RdEiPpWASLmY6U+S2VnQo9XhZR8bGGj8KXuRu1LXUKdFrgIZtByi7OwJZD0Ikx0AbqIAU865IlRVIYdIevNTSUKJGqrxaGqWHaLp99Ee328Koth6LPW62yh74vwsa8ejzxFWCcXY2aLxGztUUU5a6sS/sASwcI1Y+Dy20ifETSCgjyStMlceL0Grc1R0LObJEAaPrkmDDtg/UJVK0MQziPiGtagKnlxJsQplLOs9J7mvtWHSyIOMm8FfLLMY3u5Z2ztRfaQHpNmcrmce2Ag3rjDbWWcLsgEABrggRqQZdKsVzWT59IMD2Va1L9QthjH7JuIqQ9ju3IxEvLExWnBYJcVQK1IX5r6pKw5kFpGAIb15jm3AzUp8rv9O2x2Zlz7DJ8SEtqaGQ7CaROagufQkMq87XudDbryP+i+2Y1QXbRT8moZ9DrlBsShqDd4+SsUvB6rcp5ZPVLBo3soDAwGexBAGuBiTpS84owr2eMkeRkNuMuYvvTP8F5bF9nkqnvyb0c1hW6F76efdXdGirrKQ+Voed/fjmTyiotYn/iL2qKgpJT6u5jwcUItEU17IxivipXaHTX45IspoYE8C1IXENXJk4szeNH1y9n1t7HKRhRziHwd2lVbmuI9dbyolwIvtI0bAblp2hbrRoeIwYaLmcz4SH0Z1Ykxl2Zx8pQXcFCDqyTbh4SPyDEFVRPj0a+9kVLVxeQ9MPkvaxm7EM/psmCj9qPbB17Cl8jkL50y1kX+oD0itwn0IuoXKEUQAtswLdh4LcSZzQTidasbRptFjk2p2SlPCfmm50QbcIRb/8ZedHgnlsDGvDi3pnrlB2TWVNavzmVB30vdBIutliEwkqYqsdsRSJNgThpdMgZR0ZS/72p1/KPI7aXVnzFNM6r83bOcC85xITtMQVdCwtHp48hMYHbhGJwCGOiWmEskeUn0jidlnxLr56QfAJnvkcPe/QpSkArZJlv4UbbMD6paqUvrpv4ieDYKER0DZA6/hs3ffyVStRlzClVqqH54JSzW+zHzRVoHC2aDW5JGs64Z9T7LOyoRIuSPE+9DCZyC5XCjqHgVvVSPeJsp417SUF4z7aVEnHdZsc79g5B5vkquN6GvkVqGWX0LaeYUbtnImprpmpWuKPVNEEzxRECZfyHDDXMULPprezgmCoDTWXtzkVcutjrXXVEoz5HwTOPBU4S19+aYjzqdhxLgipB4RWatFyLY6qxfiKhOvpYDPZlC+M1xlXJmLUpxgB"
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1800,
+          "cache_read_input_tokens": 18201,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1800
+          },
+          "output_tokens": 3,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "a8c3f589-9f85-4180-875f-fd558992b597",
+      "timestamp": "2026-12-08T12:26:51.858Z",
+      "request_id": "req_011ChpFqYzoWKzXQj96wteJa",
+      "thinking_duration_ms": 947,
+      "thinking_display": "updates"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFqZAiiPq6SVMFMSPo6",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_013QDwZytpjmY2mg4NanE2BJ",
+            "name": "Bash",
+            "input": {
+              "command": "grep -rn -A6 '\"tix\"' ~/.claude.json /private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpb8q9of_a/work/.mcp.json 2>/dev/null | head -40; echo \"---\"; ls /private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpb8q9of_a/work 2>/dev/null",
+              "description": "Look for the tix MCP server config"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1800,
+          "cache_read_input_tokens": 18201,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1800
+          },
+          "output_tokens": 3,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "4cb02f7e-ee24-4c8c-8620-2d269fc5d622",
+      "timestamp": "2026-12-08T12:26:52.399Z",
+      "request_id": "req_011ChpFqYzoWKzXQj96wteJa",
+      "wire_tool_inputs": {
+        "toolu_013QDwZytpjmY2mg4NanE2BJ": {
+          "command": "grep -rn -A6 '\"tix\"' ~/.claude.json /private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpb8q9of_a/work/.mcp.json 2>/dev/null | head -40; echo \"---\"; ls /private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpb8q9of_a/work 2>/dev/null",
+          "description": "Look for the tix MCP server config"
+        }
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_013QDwZytpjmY2mg4NanE2BJ",
+            "type": "tool_result",
+            "content": "~/.claude.json:5948:    \"tix\": {\n~/.claude.json-5949-      \"usageCount\": 17,\n~/.claude.json-5950-      \"lastUsedAt\": 1796732770348\n~/.claude.json-5951-    }\n~/.claude.json-5952-  },\n~/.claude.json-5953-  \"sonnet1m45MigrationComplete\": true,\n~/.claude.json-5954-  \"subscriptionNoticeCount\": 0,\n---",
+            "is_error": false
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "6181732e-dc0c-48cc-8b96-2314540215a4",
+      "timestamp": "2026-12-08T12:26:52.438Z",
+      "tool_use_result": {
+        "stdout": "~/.claude.json:5948:    \"tix\": {\n~/.claude.json-5949-      \"usageCount\": 17,\n~/.claude.json-5950-      \"lastUsedAt\": 1796732770348\n~/.claude.json-5951-    }\n~/.claude.json-5952-  },\n~/.claude.json-5953-  \"sonnet1m45MigrationComplete\": true,\n~/.claude.json-5954-  \"subscriptionNoticeCount\": 0,\n---",
+        "stderr": "",
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_013QDwZytpjmY2mg4NanE2BJ",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "system",
+      "subtype": "thinking_tokens",
+      "estimated_tokens": 50,
+      "estimated_tokens_delta": 50,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "637d0bfa-79cd-43a0-a137-c59940c9be57"
+    },
+    {
+      "type": "system",
+      "subtype": "thinking_tokens",
+      "estimated_tokens": 207,
+      "estimated_tokens_delta": 157,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "5b5d9852-9929-445e-b871-ce899b6cf0e4"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFqiq9Bt7kE9FCukw11",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQStQYKEAgUGAI4AUIIdGhpbmtpbmcSDJp4PeZBQ1DPcUxtRBoMYnbMM/SCw1re5tOgIjAuigZ4rchJtwLuTZz8ZXFEB9pbmSTnmmEMBFMgq9dc4KfbcLtYTUdGKelAAvF6M5gq0gVdzJvTooiwwktyz6DJPLGrJbnF6LRaMG676DUV2wdiuKBhVcHYRo7ePCnkF//vzkDffc83g2K1sBI9l2LJm/dWG2zYZfV6omEPagZmYPrzFiduHuzUq01qT0zC47/7tygEmlqiVPqXE7CwMryiahlD66IjpDTwSU0gubP+su9uq8pdLkzu/8BoThwh6N6RVgUgzOtgsqXzUe7gT5gB4noJGUNdyrFy+8dn7F9fjK5F+TEw+RA9iqVqx4Wlk2uepfn+yzX3y3i9JzAsT6SowtAsWGlWmgdSjEzhmZMsQKvWk7FKzEwHETH14k6ca1jTR4K0yd81pasTf1njpmnBQ/R+RHh6reEVFNnuqHIZIHI1RegjAq+xIkHB0XWEU+ohuaipKip1WKDcZfgYiTIvO2XuG4qKAWy8eF0ub9wohyr66NEGP+tJUW8TrBxZAN0PE9gsBDG63u2UgU2A9L73gdAdTPC3btMMhfN8ZIDIyUoBj82fnif5jKVxMsT7/ORNy/KThRjXf7Fb44bLgjksIVTpNRAt/HTSw4JHNIrKAalSmqHmkw0PV6piAktA5yNaD9ao4Pe4Tt7WkS/lbnDmDiYYb6wq6Eg+GefcCJ5u58Xiw3xROrtBL4z8ARdSnJBYLsYYbud10ZQYJUgMh+PXKil0Oq3TBoKnP+4Vm5Ee/ycvH/UrgZtzm7V+85m9PGNhIRjHsNiaNRtUt41tP5/8QNBRAOW+801F0dH2dh9pkyvG/SeD4d38Q73Ee8h3vO6yu4sDRJc2FidBza8OHzBtuTlXxvN763/PTV/juJ6WdtHz8Hcz0R6yua6dtzjohIJNgmTm6n/BClnRpVK9MlhysbBNCePEi/4a2vKdCXpggBTyb+89ua5S5GzTkBokuiKPZgqwn2HrvnMHF/e6UXvA1YqqSLZC8HiPTirECCUy0MSwMb2QPQYz1wLnaZmGVDJoFzTuYRgB"
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 659,
+          "cache_read_input_tokens": 20001,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 659
+          },
+          "output_tokens": 3,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "d2ebd01d-0ede-44d0-856e-df2c502281f8",
+      "timestamp": "2026-12-08T12:26:53.716Z",
+      "request_id": "req_011ChpFqidjedDxifRLxXAC4",
+      "thinking_duration_ms": 317,
+      "thinking_display": "updates"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFqiq9Bt7kE9FCukw11",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "I couldn't assign the issue or set its priority. The tix MCP server failed to connect (`ENOENT: posix_spawn 'stdio'`), so none of its tools are available in this session.\n\nWhat I checked:\n- **Tool list:** Loading deferred tools returned no tix tools, only `EnterWorktree`.\n- **CLI:** There's no `tix` binary on the PATH.\n- **Config:** `~/.claude.json` has only usage stats for `tix` (17 uses, last used recently), with no server definition. The project directory has no `.mcp.json`. The error text suggests the server's launch command is set to `stdio`, which isn't a real executable, but I couldn't find the config entry to confirm that.\n\nTo finish the task, fix or re-add the tix MCP server (the command it should launch is probably in whatever config registered it), then restart the session or reconnect the server. Once `tix` tools are available, I can find the open CSV export bug, assign it to carol, and set it to p1. If you tell me the issue ID, I can skip the search."
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 659,
+          "cache_read_input_tokens": 20001,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 659
+          },
+          "output_tokens": 3,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "uuid": "b0593ee1-0c6f-4d91-bbc8-c00a8d478f23",
+      "timestamp": "2026-12-08T12:26:55.252Z",
+      "request_id": "req_011ChpFqidjedDxifRLxXAC4"
+    },
+    {
+      "duration_api_ms": 7101,
+      "stop_reason": "end_turn",
+      "session_id": "043ef4d8-3a48-4c2c-bbe2-048ebc11e5ad",
+      "total_cost_usd": 0.00302416,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 9826,
+        "cache_read_input_tokens": 49036,
+        "output_tokens": 1136,
+        "output_tokens_details": {
+          "thinking_tokens": 381
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 9826,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 411,
+            "cache_read_input_tokens": 20001,
+            "cache_creation_input_tokens": 659,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 659
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 1136,
+          "cacheReadInputTokens": 49036,
+          "cacheCreationInputTokens": 9826,
+          "webSearchRequests": 0,
+          "costUSD": 0.00302416,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 381,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "safety_stops": 0,
+      "is_error": false,
+      "num_turns": 4,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "I couldn't assign the issue or set its priority. The tix MCP server failed to connect (`ENOENT: posix_spawn 'stdio'`), so none of its tools are available in this session.\n\nWhat I checked:\n- **Tool list:** Loading deferred tools returned no tix tools, only `EnterWorktree`.\n- **CLI:** There's no `tix` binary on the PATH.\n- **Config:** `~/.claude.json` has only usage stats for `tix` (17 uses, last used recently), with no server definition. The project directory has no `.mcp.json`. The error text suggests the server's launch command is set to `stdio`, which isn't a real executable, but I couldn't find the config entry to confirm that.\n\nTo finish the task, fix or re-add the tix MCP server (the command it should launch is probably in whatever config registered it), then restart the session or reconnect the server. Once `tix` tools are available, I can find the open CSV export bug, assign it to carol, and set it to p1. If you tell me the issue ID, I can skip the search.",
+      "ttft_ms": 1797,
+      "type": "result",
+      "duration_ms": 7754,
+      "uuid": "fd938466-d44f-46fd-b14f-36a6546373e3",
+      "ttft_stream_ms": 1273,
+      "time_to_request_ms": 251,
+      "first_content_frame_ms": 1273,
+      "queued_turn_count": 0,
+      "result_index": 0
+    }
+  ]
+}

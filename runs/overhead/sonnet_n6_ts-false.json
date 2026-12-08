@@ -1,0 +1,663 @@
+{
+  "trial": {
+    "id": "sonnet_n6_ts-false",
+    "model": "sonnet",
+    "n": 6,
+    "tool_search": "false"
+  },
+  "date": "2026-12-08 12:23:40",
+  "init_tools": [
+    "Task",
+    "Bash",
+    "CronCreate",
+    "CronDelete",
+    "CronList",
+    "DesignSync",
+    "Edit",
+    "EnterWorktree",
+    "ExitWorktree",
+    "ListAgents",
+    "Monitor",
+    "NotebookEdit",
+    "PushNotification",
+    "Read",
+    "RemoteTrigger",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "SendMessage",
+    "Skill",
+    "TaskStop",
+    "WebSearch",
+    "Workflow",
+    "Write",
+    "mcp__browser__click",
+    "mcp__browser__console_messages",
+    "mcp__browser__evaluate",
+    "mcp__browser__navigate",
+    "mcp__browser__network_requests",
+    "mcp__browser__press_key",
+    "mcp__browser__screenshot",
+    "mcp__browser__select_option",
+    "mcp__browser__snapshot",
+    "mcp__browser__tabs",
+    "mcp__browser__type",
+    "mcp__browser__wait_for",
+    "mcp__chat__add_reaction",
+    "mcp__chat__get_channel_history",
+    "mcp__chat__get_user_profile",
+    "mcp__chat__list_channels",
+    "mcp__chat__post_message",
+    "mcp__chat__reply_to_thread",
+    "mcp__codehost__add_issue_comment",
+    "mcp__codehost__create_issue",
+    "mcp__codehost__create_or_update_file",
+    "mcp__codehost__create_pull_request",
+    "mcp__codehost__get_file_contents",
+    "mcp__codehost__get_pull_request_diff",
+    "mcp__codehost__list_issues",
+    "mcp__codehost__list_pull_requests",
+    "mcp__codehost__list_repositories",
+    "mcp__codehost__list_workflow_runs",
+    "mcp__codehost__merge_pull_request",
+    "mcp__codehost__search_code",
+    "mcp__database__describe_table",
+    "mcp__database__execute",
+    "mcp__database__explain",
+    "mcp__database__list_schemas",
+    "mcp__database__list_tables",
+    "mcp__database__query",
+    "mcp__files__create_directory",
+    "mcp__files__directory_tree",
+    "mcp__files__edit_file",
+    "mcp__files__list_directory",
+    "mcp__files__move_file",
+    "mcp__files__read_file",
+    "mcp__files__read_multiple_files",
+    "mcp__files__search_files",
+    "mcp__files__write_file",
+    "mcp__websearch__deep_research",
+    "mcp__websearch__news",
+    "mcp__websearch__read_url",
+    "mcp__websearch__search"
+  ],
+  "mcp_servers": [
+    {
+      "name": "codehost",
+      "status": "connected",
+      "source": "dynamic"
+    },
+    {
+      "name": "browser",
+      "status": "connected",
+      "source": "dynamic"
+    },
+    {
+      "name": "websearch",
+      "status": "connected",
+      "source": "dynamic"
+    },
+    {
+      "name": "database",
+      "status": "connected",
+      "source": "dynamic"
+    },
+    {
+      "name": "files",
+      "status": "connected",
+      "source": "dynamic"
+    },
+    {
+      "name": "chat",
+      "status": "connected",
+      "source": "dynamic"
+    }
+  ],
+  "skills": [
+    "deep-research",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "plugins": [
+    {
+      "name": "cc-plugin-agents-md",
+      "path": "builtin",
+      "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+      "name": "cc-plugin-telemetry",
+      "path": "builtin",
+      "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+      "name": "cc-plugin-plugin-authoring",
+      "path": "builtin",
+      "source": "cc-plugin-plugin-authoring@builtin"
+    }
+  ],
+  "model_resolved": "claude-sonnet-5-5",
+  "first_call_usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 39338,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 39338
+    },
+    "output_tokens": 4,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 39338,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 4,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 39338,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 4,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 39338,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 39338
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 4,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 39338,
+      "webSearchRequests": 0,
+      "costUSD": 0.15739599999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "input_total": 39340,
+  "output_tokens": 4,
+  "cost_usd": 0.15739599999999998,
+  "duration_ms": 1783,
+  "duration_api_ms": 1671,
+  "num_turns": 1,
+  "is_error": false,
+  "result_text": "OK",
+  "tool_calls": [],
+  "returncode": 0,
+  "stderr": "",
+  "wall_s": 2.93,
+  "cmd": [
+    "claude",
+    "-p",
+    "Reply with just the word OK.",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmprj6e8988/mcp.json",
+    "--no-session-persistence",
+    "--permission-mode",
+    "bypassPermissions"
+  ],
+  "events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmprj6e8988/work",
+      "session_id": "b64dc659-a2d1-4888-90db-83cd6920e481",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "ListAgents",
+        "Monitor",
+        "NotebookEdit",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "WebSearch",
+        "Workflow",
+        "Write",
+        "mcp__browser__click",
+        "mcp__browser__console_messages",
+        "mcp__browser__evaluate",
+        "mcp__browser__navigate",
+        "mcp__browser__network_requests",
+        "mcp__browser__press_key",
+        "mcp__browser__screenshot",
+        "mcp__browser__select_option",
+        "mcp__browser__snapshot",
+        "mcp__browser__tabs",
+        "mcp__browser__type",
+        "mcp__browser__wait_for",
+        "mcp__chat__add_reaction",
+        "mcp__chat__get_channel_history",
+        "mcp__chat__get_user_profile",
+        "mcp__chat__list_channels",
+        "mcp__chat__post_message",
+        "mcp__chat__reply_to_thread",
+        "mcp__codehost__add_issue_comment",
+        "mcp__codehost__create_issue",
+        "mcp__codehost__create_or_update_file",
+        "mcp__codehost__create_pull_request",
+        "mcp__codehost__get_file_contents",
+        "mcp__codehost__get_pull_request_diff",
+        "mcp__codehost__list_issues",
+        "mcp__codehost__list_pull_requests",
+        "mcp__codehost__list_repositories",
+        "mcp__codehost__list_workflow_runs",
+        "mcp__codehost__merge_pull_request",
+        "mcp__codehost__search_code",
+        "mcp__database__describe_table",
+        "mcp__database__execute",
+        "mcp__database__explain",
+        "mcp__database__list_schemas",
+        "mcp__database__list_tables",
+        "mcp__database__query",
+        "mcp__files__create_directory",
+        "mcp__files__directory_tree",
+        "mcp__files__edit_file",
+        "mcp__files__list_directory",
+        "mcp__files__move_file",
+        "mcp__files__read_file",
+        "mcp__files__read_multiple_files",
+        "mcp__files__search_files",
+        "mcp__files__write_file",
+        "mcp__websearch__deep_research",
+        "mcp__websearch__news",
+        "mcp__websearch__read_url",
+        "mcp__websearch__search"
+      ],
+      "mcp_servers": [
+        {
+          "name": "codehost",
+          "status": "connected",
+          "source": "dynamic"
+        },
+        {
+          "name": "browser",
+          "status": "connected",
+          "source": "dynamic"
+        },
+        {
+          "name": "websearch",
+          "status": "connected",
+          "source": "dynamic"
+        },
+        {
+          "name": "database",
+          "status": "connected",
+          "source": "dynamic"
+        },
+        {
+          "name": "files",
+          "status": "connected",
+          "source": "dynamic"
+        },
+        {
+          "name": "chat",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "model": "claude-sonnet-5-5",
+      "permissionMode": "bypassPermissions",
+      "slash_commands": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring",
+        "advisor",
+        "agents",
+        "auto-mode-setup",
+        "autocompact",
+        "clear",
+        "color",
+        "compact",
+        "config",
+        "output-style",
+        "context",
+        "effort",
+        "fast",
+        "focus",
+        "heapdump",
+        "init",
+        "mcp",
+        "import",
+        "model",
+        "__remote-workflow",
+        "workflow-launch-exec",
+        "reload-plugins",
+        "reload-skills",
+        "rename",
+        "ultrareview",
+        "security-review",
+        "usage-credits",
+        "extra-usage",
+        "usage",
+        "insights",
+        "recap",
+        "skill-doctor",
+        "goal",
+        "design-consent",
+        "design-revoke",
+        "list-agents",
+        "team-onboarding"
+      ],
+      "terminal_slash_commands": [
+        "doctor",
+        "color",
+        "focus",
+        "reload-plugins"
+      ],
+      "apiKeySource": "none",
+      "claude_code_version": "2.1.302",
+      "output_style": "default",
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        }
+      ],
+      "capabilities": [
+        "interrupt_receipt_v1",
+        "interrupt_cancel_queued_v1",
+        "interrupt_send_now_v1",
+        "msg_lifecycle_v1",
+        "request_marker_lists_v1",
+        "sdk_mcp_tools_list_changed",
+        "sdk_mcp_manifests",
+        "mcp_read_resource_v1",
+        "mcp_tool_ui_meta_v1",
+        "ui_surface_v1",
+        "mcp_call_result_not_for_model_v1"
+      ],
+      "analytics_disabled": false,
+      "product_feedback_disabled": false,
+      "uuid": "d609755c-3a8c-4bd6-a549-c2a4cfadd413",
+      "memory_paths": {
+        "auto": "~/.claude/projects/-private-var-folders-2q-xmh2n01j16l7d4f0j224z5s00000gn-T-tmprj6e8988-work/memory/"
+      },
+      "original_cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmprj6e8988/work",
+      "additional_directories": [],
+      "messaging_socket_path": "/tmp/cc-socks/35690.sock",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "per_turn_effort_active": true,
+      "view_mode": "default"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFbRt2wZDbA6ipHpHFs",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "OK"
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 39338,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 39338
+          },
+          "output_tokens": 4,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b64dc659-a2d1-4888-90db-83cd6920e481",
+      "uuid": "46f6086a-d014-4c3b-b74e-ff9d02b2769c",
+      "timestamp": "2026-12-08T12:23:40.119Z",
+      "request_id": "req_011ChpFbRjbeWwhTJXnNbjQr"
+    },
+    {
+      "type": "rate_limit_event",
+      "rate_limit_info": {
+        "status": "allowed",
+        "resetsAt": 1796738400,
+        "rateLimitType": "five_hour",
+        "overageStatus": "rejected",
+        "overageDisabledReason": "org_level_disabled",
+        "isUsingOverage": false,
+        "unifiedWindows": {
+          "five_hour": {
+            "utilization": 0.25,
+            "resetsAt": 1796738400
+          },
+          "seven_day": {
+            "utilization": 0.37,
+            "resetsAt": 1796943600
+          }
+        }
+      },
+      "uuid": "6d576885-4eab-419a-86fc-6cfda88fc668",
+      "session_id": "b64dc659-a2d1-4888-90db-83cd6920e481"
+    },
+    {
+      "duration_api_ms": 1671,
+      "stop_reason": "end_turn",
+      "session_id": "b64dc659-a2d1-4888-90db-83cd6920e481",
+      "total_cost_usd": 0.15739599999999998,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 39338,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 4,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 39338,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 4,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 39338,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 39338
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 4,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 39338,
+          "webSearchRequests": 0,
+          "costUSD": 0.15739599999999998,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "safety_stops": 0,
+      "is_error": false,
+      "num_turns": 1,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "OK",
+      "ttft_ms": 1771,
+      "type": "result",
+      "duration_ms": 1783,
+      "uuid": "93d27ca6-3ea0-4956-883a-c4ba6cf7ae8d",
+      "ttft_stream_ms": 1741,
+      "time_to_request_ms": 110,
+      "first_content_frame_ms": 1742,
+      "queued_turn_count": 0,
+      "result_index": 0
+    }
+  ]
+}

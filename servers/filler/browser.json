@@ -1,0 +1,238 @@
+{
+  "name": "browser",
+  "tools": [
+    {
+      "name": "navigate",
+      "description": "Navigate the current tab to a URL and wait for the page to load.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Absolute URL to open."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "snapshot",
+      "description": "Capture an accessibility snapshot of the current page. Returns element references you can pass to click and type. Prefer this over a screenshot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "screenshot",
+      "description": "Take a screenshot of the page or of one element.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Element reference from a snapshot. Omit for the full viewport."
+          },
+          "full_page": {
+            "type": "boolean",
+            "description": "Capture the whole scrollable page."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "click",
+      "description": "Click an element on the page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Element reference from a snapshot."
+          },
+          "element": {
+            "type": "string",
+            "description": "Human-readable description of the element, used for permission prompts."
+          },
+          "double": {
+            "type": "boolean",
+            "description": "Double click instead of single."
+          }
+        },
+        "required": [
+          "ref",
+          "element"
+        ]
+      }
+    },
+    {
+      "name": "type",
+      "description": "Type text into an editable element.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Element reference from a snapshot."
+          },
+          "element": {
+            "type": "string",
+            "description": "Human-readable description of the element."
+          },
+          "text": {
+            "type": "string",
+            "description": "Text to type."
+          },
+          "submit": {
+            "type": "boolean",
+            "description": "Press Enter after typing."
+          }
+        },
+        "required": [
+          "ref",
+          "element",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "select_option",
+      "description": "Select one or more options in a dropdown.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "Element reference."
+          },
+          "element": {
+            "type": "string",
+            "description": "Description of the element."
+          },
+          "values": {
+            "type": "array",
+            "description": "Values to select.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ref",
+          "element",
+          "values"
+        ]
+      }
+    },
+    {
+      "name": "press_key",
+      "description": "Press a key on the keyboard, such as ArrowLeft, Enter or a character.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Key name or character."
+          }
+        },
+        "required": [
+          "key"
+        ]
+      }
+    },
+    {
+      "name": "wait_for",
+      "description": "Wait for text to appear or disappear, or for a number of seconds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to wait for."
+          },
+          "text_gone": {
+            "type": "string",
+            "description": "Text to wait to disappear."
+          },
+          "time": {
+            "type": "number",
+            "description": "Seconds to wait."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "evaluate",
+      "description": "Run a JavaScript expression in the page and return the result.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "function": {
+            "type": "string",
+            "description": "JavaScript function body, e.g. '() => document.title'."
+          },
+          "ref": {
+            "type": "string",
+            "description": "Optional element passed as the first argument."
+          }
+        },
+        "required": [
+          "function"
+        ]
+      }
+    },
+    {
+      "name": "tabs",
+      "description": "List, open, close or select browser tabs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "list, new, close or select."
+          },
+          "index": {
+            "type": "integer",
+            "description": "Tab index for close or select."
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "console_messages",
+      "description": "Return console messages logged by the current page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "only_errors": {
+            "type": "boolean",
+            "description": "Return only errors."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "network_requests",
+      "description": "Return the network requests made since the page loaded.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string",
+            "description": "Substring to filter URLs by."
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "what": "Aggregate count from the author's own Claude Code session logs (~/.claude/projects/*/*.jsonl, subagent transcripts excluded). Only counts are kept; no names, paths or content.",
+  "measured_on": "2026-12-08",
+  "window": "session files modified since 2026-12-03",
+  "main_sessions": 94,
+  "sessions_with_mcp_failed_to_connect_notice": 50,
+  "failures_seen": [
+    "browser-agent MCP server: Connection closed",
+    "search MCP server: ENOENT (missing binary)"
+  ],
+  "commands": [
+    "find . -name '*.jsonl' -newermt 2026-12-03 -not -path '*/subagents/*' | grep -v -- '-private-var-folders\\|-var-folders\\|-tmp' | wc -l",
+    "find . -name '*.jsonl' -newermt 2026-12-03 -not -path '*/subagents/*' | grep -v -- '-private-var-folders\\|-var-folders\\|-tmp' | tr '\\n' '\\0' | xargs -0 grep -l 'are configured but failed to connect' | wc -l"
+  ],
+  "note": "Recounted 2026-12-08 excluding sessions whose project dir is a temp dir (-private-var-folders, -var-folders, -tmp): those are headless experiment runs, some with deliberately broken MCP servers. A session counts if the warning appears anywhere in it, not only at start."
+}

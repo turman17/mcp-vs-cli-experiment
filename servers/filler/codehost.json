@@ -1,0 +1,404 @@
+{
+  "name": "codehost",
+  "tools": [
+    {
+      "name": "list_repositories",
+      "description": "List repositories the authenticated user can access. Supports pagination and sorting by last push.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "User or organisation name. Defaults to the authenticated user."
+          },
+          "sort": {
+            "type": "string",
+            "description": "One of created, updated, pushed, full_name."
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "Results per page, max 100."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number, starting at 1."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_file_contents",
+      "description": "Get the contents of a file or directory in a repository at a given ref.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner."
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "path": {
+            "type": "string",
+            "description": "Path to the file or directory."
+          },
+          "ref": {
+            "type": "string",
+            "description": "Branch, tag or commit SHA. Defaults to the default branch."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "create_or_update_file",
+      "description": "Create or update a single file in a repository with a commit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner."
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "path": {
+            "type": "string",
+            "description": "Path of the file."
+          },
+          "content": {
+            "type": "string",
+            "description": "New file content."
+          },
+          "message": {
+            "type": "string",
+            "description": "Commit message."
+          },
+          "branch": {
+            "type": "string",
+            "description": "Branch to commit to."
+          },
+          "sha": {
+            "type": "string",
+            "description": "Blob SHA of the file being replaced, required for updates."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "path",
+          "content",
+          "message",
+          "branch"
+        ]
+      }
+    },
+    {
+      "name": "list_issues",
+      "description": "List issues in a repository with optional filters for state, labels, assignee and date.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner."
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "state": {
+            "type": "string",
+            "description": "open, closed or all."
+          },
+          "labels": {
+            "type": "string",
+            "description": "Comma-separated label names."
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Login of the assignee."
+          },
+          "since": {
+            "type": "string",
+            "description": "Only issues updated after this ISO 8601 time."
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "create_issue",
+      "description": "Open a new issue in a repository.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner."
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "title": {
+            "type": "string",
+            "description": "Issue title."
+          },
+          "body": {
+            "type": "string",
+            "description": "Issue body in Markdown."
+          },
+          "labels": {
+            "type": "array",
+            "description": "Label names to apply.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assignees": {
+            "type": "array",
+            "description": "Logins to assign.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "add_issue_comment",
+      "description": "Add a comment to an issue or pull request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner."
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "issue_number": {
+            "type": "integer",
+            "description": "Issue or PR number."
+          },
+          "body": {
+            "type": "string",
+            "description": "Comment text in Markdown."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "issue_number",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "list_pull_requests",
+      "description": "List pull requests in a repository.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner."
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "state": {
+            "type": "string",
+            "description": "open, closed or all."
+          },
+          "base": {
+            "type": "string",
+            "description": "Filter by base branch."
+          },
+          "head": {
+            "type": "string",
+            "description": "Filter by head user:branch."
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    },
+    {
+      "name": "create_pull_request",
+      "description": "Open a pull request from a head branch into a base branch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner."
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "title": {
+            "type": "string",
+            "description": "PR title."
+          },
+          "head": {
+            "type": "string",
+            "description": "Branch with the changes."
+          },
+          "base": {
+            "type": "string",
+            "description": "Branch to merge into."
+          },
+          "body": {
+            "type": "string",
+            "description": "PR description."
+          },
+          "draft": {
+            "type": "boolean",
+            "description": "Open as a draft."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "title",
+          "head",
+          "base"
+        ]
+      }
+    },
+    {
+      "name": "get_pull_request_diff",
+      "description": "Get the unified diff of a pull request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner."
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "pull_number": {
+            "type": "integer",
+            "description": "PR number."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_number"
+        ]
+      }
+    },
+    {
+      "name": "merge_pull_request",
+      "description": "Merge a pull request using merge, squash or rebase.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner."
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "pull_number": {
+            "type": "integer",
+            "description": "PR number."
+          },
+          "merge_method": {
+            "type": "string",
+            "description": "merge, squash or rebase."
+          },
+          "commit_title": {
+            "type": "string",
+            "description": "Title for the merge commit."
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "pull_number"
+        ]
+      }
+    },
+    {
+      "name": "search_code",
+      "description": "Search code across repositories using the code search syntax.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query, e.g. 'useState repo:owner/name language:ts'."
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "Results per page, max 100."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "list_workflow_runs",
+      "description": "List recent CI workflow runs for a repository, optionally for one branch or status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner."
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name."
+          },
+          "branch": {
+            "type": "string",
+            "description": "Branch name."
+          },
+          "status": {
+            "type": "string",
+            "description": "queued, in_progress, completed, success or failure."
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      }
+    }
+  ]
+}

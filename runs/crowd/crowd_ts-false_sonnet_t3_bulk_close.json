@@ -1,0 +1,1747 @@
+{
+  "trial": {
+    "id": "crowd_ts-false_sonnet_t3_bulk_close",
+    "tool_search": "false",
+    "model": "sonnet",
+    "task": "t3_bulk_close"
+  },
+  "date": "2026-12-08 12:28:30",
+  "init_tools": [
+    "Task",
+    "Bash",
+    "CronCreate",
+    "CronDelete",
+    "CronList",
+    "DesignSync",
+    "Edit",
+    "EnterWorktree",
+    "ExitWorktree",
+    "ListAgents",
+    "Monitor",
+    "NotebookEdit",
+    "PushNotification",
+    "Read",
+    "RemoteTrigger",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "SendMessage",
+    "Skill",
+    "TaskStop",
+    "WebSearch",
+    "Workflow",
+    "Write",
+    "mcp__browser__click",
+    "mcp__browser__console_messages",
+    "mcp__browser__evaluate",
+    "mcp__browser__navigate",
+    "mcp__browser__network_requests",
+    "mcp__browser__press_key",
+    "mcp__browser__screenshot",
+    "mcp__browser__select_option",
+    "mcp__browser__snapshot",
+    "mcp__browser__tabs",
+    "mcp__browser__type",
+    "mcp__browser__wait_for",
+    "mcp__chat__add_reaction",
+    "mcp__chat__get_channel_history",
+    "mcp__chat__get_user_profile",
+    "mcp__chat__list_channels",
+    "mcp__chat__post_message",
+    "mcp__chat__reply_to_thread",
+    "mcp__codehost__add_issue_comment",
+    "mcp__codehost__create_issue",
+    "mcp__codehost__create_or_update_file",
+    "mcp__codehost__create_pull_request",
+    "mcp__codehost__get_file_contents",
+    "mcp__codehost__get_pull_request_diff",
+    "mcp__codehost__list_issues",
+    "mcp__codehost__list_pull_requests",
+    "mcp__codehost__list_repositories",
+    "mcp__codehost__list_workflow_runs",
+    "mcp__codehost__merge_pull_request",
+    "mcp__codehost__search_code",
+    "mcp__database__describe_table",
+    "mcp__database__execute",
+    "mcp__database__explain",
+    "mcp__database__list_schemas",
+    "mcp__database__list_tables",
+    "mcp__database__query",
+    "mcp__files__create_directory",
+    "mcp__files__directory_tree",
+    "mcp__files__edit_file",
+    "mcp__files__list_directory",
+    "mcp__files__move_file",
+    "mcp__files__read_file",
+    "mcp__files__read_multiple_files",
+    "mcp__files__search_files",
+    "mcp__files__write_file",
+    "mcp__tix__add_comment",
+    "mcp__tix__create_issue",
+    "mcp__tix__get_issue",
+    "mcp__tix__list_issues",
+    "mcp__tix__search_issues",
+    "mcp__tix__update_issue",
+    "mcp__websearch__deep_research",
+    "mcp__websearch__news",
+    "mcp__websearch__read_url",
+    "mcp__websearch__search"
+  ],
+  "mcp_servers": [
+    {
+      "name": "codehost",
+      "status": "connected",
+      "source": "dynamic"
+    },
+    {
+      "name": "browser",
+      "status": "connected",
+      "source": "dynamic"
+    },
+    {
+      "name": "websearch",
+      "status": "connected",
+      "source": "dynamic"
+    },
+    {
+      "name": "database",
+      "status": "connected",
+      "source": "dynamic"
+    },
+    {
+      "name": "files",
+      "status": "connected",
+      "source": "dynamic"
+    },
+    {
+      "name": "chat",
+      "status": "connected",
+      "source": "dynamic"
+    },
+    {
+      "name": "tix",
+      "status": "connected",
+      "source": "dynamic"
+    }
+  ],
+  "skills": [
+    "deep-research",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "plugins": [
+    {
+      "name": "cc-plugin-agents-md",
+      "path": "builtin",
+      "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+      "name": "cc-plugin-telemetry",
+      "path": "builtin",
+      "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+      "name": "cc-plugin-plugin-authoring",
+      "path": "builtin",
+      "source": "cc-plugin-plugin-authoring@builtin"
+    }
+  ],
+  "model_resolved": "claude-sonnet-5-5",
+  "first_call_usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6185,
+    "cache_read_input_tokens": 34015,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6185
+    },
+    "output_tokens": 24,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7904,
+    "cache_read_input_tokens": 114799,
+    "output_tokens": 619,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7904,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 78,
+        "cache_read_input_tokens": 40584,
+        "cache_creation_input_tokens": 1335,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1335
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 619,
+      "cacheReadInputTokens": 114799,
+      "cacheCreationInputTokens": 7904,
+      "webSearchRequests": 0,
+      "costUSD": 0.0492979,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "input_total": 122709,
+  "output_tokens": 619,
+  "cost_usd": 0.0492979,
+  "duration_ms": 5289,
+  "duration_api_ms": 5204,
+  "num_turns": 8,
+  "is_error": false,
+  "result_text": "I closed all three open issues labelled `duplicate` and added the comment \"closed as duplicate\" to each:\n\n- #14: Crash on save with empty draft\n- #15: Dark theme settings colours\n- #16: Accents not matched in search",
+  "tool_calls": [
+    {
+      "name": "mcp__tix__list_issues",
+      "input": {
+        "label": "duplicate",
+        "status": "open"
+      }
+    },
+    {
+      "name": "mcp__tix__add_comment",
+      "input": {
+        "id": 14,
+        "text": "closed as duplicate"
+      }
+    },
+    {
+      "name": "mcp__tix__add_comment",
+      "input": {
+        "id": 15,
+        "text": "closed as duplicate"
+      }
+    },
+    {
+      "name": "mcp__tix__add_comment",
+      "input": {
+        "id": 16,
+        "text": "closed as duplicate"
+      }
+    },
+    {
+      "name": "mcp__tix__update_issue",
+      "input": {
+        "id": 14,
+        "status": "closed"
+      }
+    },
+    {
+      "name": "mcp__tix__update_issue",
+      "input": {
+        "id": 15,
+        "status": "closed"
+      }
+    },
+    {
+      "name": "mcp__tix__update_issue",
+      "input": {
+        "id": 16,
+        "status": "closed"
+      }
+    }
+  ],
+  "success": true,
+  "reason": "ok",
+  "final_db": {
+    "issues": [
+      {
+        "id": 1,
+        "title": "Crash when saving an empty draft",
+        "body": "Saving a draft with no text throws a null error.",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 2,
+        "title": "Dark mode colours are wrong in settings",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 3,
+        "title": "Search ignores accents",
+        "body": "Searching 'cafe' does not find 'caf\u00e9'.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 4,
+        "title": "Timezone shown in UTC on invoices",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 5,
+        "title": "Old avatar is cached after upload",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 6,
+        "title": "Add keyboard shortcuts page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature",
+          "docs"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 7,
+        "title": "Exported CSV drops the last row",
+        "body": "When I export the orders table to CSV the final row is missing. Happens on every export.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 8,
+        "title": "Add CSV import for contacts",
+        "body": "Let users import contacts from a CSV file.",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 9,
+        "title": "Rate limiter blocks health checks",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 10,
+        "title": "Password reset email goes to spam",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 11,
+        "title": "Slow dashboard with 10k projects",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "perf"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 12,
+        "title": "Broken link in onboarding email",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug",
+          "docs"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 13,
+        "title": "Webhook retries never stop",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 14,
+        "title": "Crash on save with empty draft",
+        "body": "Same as the empty draft crash.",
+        "status": "closed",
+        "labels": [
+          "bug",
+          "duplicate"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": [
+          "closed as duplicate"
+        ]
+      },
+      {
+        "id": 15,
+        "title": "Dark theme settings colours",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "duplicate",
+          "ui"
+        ],
+        "assignee": null,
+        "priority": "p3",
+        "comments": [
+          "closed as duplicate"
+        ]
+      },
+      {
+        "id": 16,
+        "title": "Accents not matched in search",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "dave",
+        "priority": "p3",
+        "comments": [
+          "closed as duplicate"
+        ]
+      },
+      {
+        "id": 17,
+        "title": "CSV export misses rows",
+        "body": "Old report, already handled.",
+        "status": "closed",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 18,
+        "title": "Billing page shows wrong currency",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "carol",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 19,
+        "title": "Write API pagination guide",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "docs"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 20,
+        "title": "Session expires during upload",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 21,
+        "title": "Memory leak in the report worker",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "perf"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 22,
+        "title": "Add SSO with Google",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 23,
+        "title": "Typo on pricing page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "carol",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 24,
+        "title": "Mobile menu does not close",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      }
+    ]
+  },
+  "returncode": 0,
+  "stderr": "",
+  "wall_s": 6.39,
+  "cmd": [
+    "claude",
+    "-p",
+    "We track issues in tix, our issue tracker. Close every open issue that has the label `duplicate`, and add the comment \"closed as duplicate\" to each one you close.",
+    "--model",
+    "sonnet",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpb34fs_o9/mcp.json",
+    "--no-session-persistence",
+    "--permission-mode",
+    "bypassPermissions"
+  ],
+  "events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpb34fs_o9/work",
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "ListAgents",
+        "Monitor",
+        "NotebookEdit",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "WebSearch",
+        "Workflow",
+        "Write",
+        "mcp__browser__click",
+        "mcp__browser__console_messages",
+        "mcp__browser__evaluate",
+        "mcp__browser__navigate",
+        "mcp__browser__network_requests",
+        "mcp__browser__press_key",
+        "mcp__browser__screenshot",
+        "mcp__browser__select_option",
+        "mcp__browser__snapshot",
+        "mcp__browser__tabs",
+        "mcp__browser__type",
+        "mcp__browser__wait_for",
+        "mcp__chat__add_reaction",
+        "mcp__chat__get_channel_history",
+        "mcp__chat__get_user_profile",
+        "mcp__chat__list_channels",
+        "mcp__chat__post_message",
+        "mcp__chat__reply_to_thread",
+        "mcp__codehost__add_issue_comment",
+        "mcp__codehost__create_issue",
+        "mcp__codehost__create_or_update_file",
+        "mcp__codehost__create_pull_request",
+        "mcp__codehost__get_file_contents",
+        "mcp__codehost__get_pull_request_diff",
+        "mcp__codehost__list_issues",
+        "mcp__codehost__list_pull_requests",
+        "mcp__codehost__list_repositories",
+        "mcp__codehost__list_workflow_runs",
+        "mcp__codehost__merge_pull_request",
+        "mcp__codehost__search_code",
+        "mcp__database__describe_table",
+        "mcp__database__execute",
+        "mcp__database__explain",
+        "mcp__database__list_schemas",
+        "mcp__database__list_tables",
+        "mcp__database__query",
+        "mcp__files__create_directory",
+        "mcp__files__directory_tree",
+        "mcp__files__edit_file",
+        "mcp__files__list_directory",
+        "mcp__files__move_file",
+        "mcp__files__read_file",
+        "mcp__files__read_multiple_files",
+        "mcp__files__search_files",
+        "mcp__files__write_file",
+        "mcp__tix__add_comment",
+        "mcp__tix__create_issue",
+        "mcp__tix__get_issue",
+        "mcp__tix__list_issues",
+        "mcp__tix__search_issues",
+        "mcp__tix__update_issue",
+        "mcp__websearch__deep_research",
+        "mcp__websearch__news",
+        "mcp__websearch__read_url",
+        "mcp__websearch__search"
+      ],
+      "mcp_servers": [
+        {
+          "name": "codehost",
+          "status": "connected",
+          "source": "dynamic"
+        },
+        {
+          "name": "browser",
+          "status": "connected",
+          "source": "dynamic"
+        },
+        {
+          "name": "websearch",
+          "status": "connected",
+          "source": "dynamic"
+        },
+        {
+          "name": "database",
+          "status": "connected",
+          "source": "dynamic"
+        },
+        {
+          "name": "files",
+          "status": "connected",
+          "source": "dynamic"
+        },
+        {
+          "name": "chat",
+          "status": "connected",
+          "source": "dynamic"
+        },
+        {
+          "name": "tix",
+          "status": "connected",
+          "source": "dynamic"
+        }
+      ],
+      "model": "claude-sonnet-5-5",
+      "permissionMode": "bypassPermissions",
+      "slash_commands": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring",
+        "advisor",
+        "agents",
+        "auto-mode-setup",
+        "autocompact",
+        "clear",
+        "color",
+        "compact",
+        "config",
+        "output-style",
+        "context",
+        "effort",
+        "fast",
+        "focus",
+        "heapdump",
+        "init",
+        "mcp",
+        "import",
+        "model",
+        "__remote-workflow",
+        "workflow-launch-exec",
+        "reload-plugins",
+        "reload-skills",
+        "rename",
+        "ultrareview",
+        "security-review",
+        "usage-credits",
+        "extra-usage",
+        "usage",
+        "insights",
+        "recap",
+        "skill-doctor",
+        "goal",
+        "design-consent",
+        "design-revoke",
+        "list-agents",
+        "team-onboarding"
+      ],
+      "terminal_slash_commands": [
+        "doctor",
+        "color",
+        "focus",
+        "reload-plugins"
+      ],
+      "apiKeySource": "none",
+      "claude_code_version": "2.1.302",
+      "output_style": "default",
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "skills": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        }
+      ],
+      "capabilities": [
+        "interrupt_receipt_v1",
+        "interrupt_cancel_queued_v1",
+        "interrupt_send_now_v1",
+        "msg_lifecycle_v1",
+        "request_marker_lists_v1",
+        "sdk_mcp_tools_list_changed",
+        "sdk_mcp_manifests",
+        "mcp_read_resource_v1",
+        "mcp_tool_ui_meta_v1",
+        "ui_surface_v1",
+        "mcp_call_result_not_for_model_v1"
+      ],
+      "analytics_disabled": false,
+      "product_feedback_disabled": false,
+      "uuid": "d8808492-6fe3-46d4-89fd-c60e863b32c1",
+      "memory_paths": {
+        "auto": "~/.claude/projects/-private-var-folders-2q-xmh2n01j16l7d4f0j224z5s00000gn-T-tmpb34fs-o9-work/memory/"
+      },
+      "original_cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpb34fs_o9/work",
+      "additional_directories": [],
+      "messaging_socket_path": "/tmp/cc-socks/55331.sock",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "per_turn_effort_active": true,
+      "view_mode": "default"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFxVBoHXP54bUvUbbSa",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01RWDi3GCRYJfeP43LuXyDsa",
+            "name": "mcp__tix__list_issues",
+            "input": {
+              "label": "duplicate",
+              "status": "open"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6185,
+          "cache_read_input_tokens": 34015,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6185
+          },
+          "output_tokens": 24,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "008f0b66-da48-496d-b7c6-7082050aac14",
+      "timestamp": "2026-12-08T12:28:25.519Z",
+      "request_id": "req_011ChpFxV1tAs8AAx4PLu3Mr",
+      "wire_tool_inputs": {
+        "toolu_01RWDi3GCRYJfeP43LuXyDsa": {
+          "label": "duplicate",
+          "status": "open"
+        }
+      },
+      "tool_use_meta": [
+        {
+          "id": "toolu_01RWDi3GCRYJfeP43LuXyDsa",
+          "display_name": "List Issues",
+          "server_display_name": "tix",
+          "tool_name": "list_issues"
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01RWDi3GCRYJfeP43LuXyDsa",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "[\n  {\n    \"id\": 14,\n    \"title\": \"Crash on save with empty draft\",\n    \"body\": \"Same as the empty draft crash.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"duplicate\"\n    ],\n    \"assignee\": \"carol\",\n    \"priority\": \"p2\",\n    \"comments\": []\n  },\n  {\n    \"id\": 15,\n    \"title\": \"Dark theme settings colours\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"duplicate\",\n      \"ui\"\n    ],\n    \"assignee\": null,\n    \"priority\": \"p3\",\n    \"comments\": []\n  },\n  {\n    \"id\": 16,\n    \"title\": \"Accents not matched in search\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"duplicate\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p3\",\n    \"comments\": []\n  }\n]"
+              }
+            ]
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "683150c1-ee2e-479e-8eb0-775955054ef1",
+      "timestamp": "2026-12-08T12:28:25.527Z",
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "[\n  {\n    \"id\": 14,\n    \"title\": \"Crash on save with empty draft\",\n    \"body\": \"Same as the empty draft crash.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"duplicate\"\n    ],\n    \"assignee\": \"carol\",\n    \"priority\": \"p2\",\n    \"comments\": []\n  },\n  {\n    \"id\": 15,\n    \"title\": \"Dark theme settings colours\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"duplicate\",\n      \"ui\"\n    ],\n    \"assignee\": null,\n    \"priority\": \"p3\",\n    \"comments\": []\n  },\n  {\n    \"id\": 16,\n    \"title\": \"Accents not matched in search\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"duplicate\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p3\",\n    \"comments\": []\n  }\n]"
+        }
+      ],
+      "tool_result_meta": [
+        {
+          "id": "toolu_01RWDi3GCRYJfeP43LuXyDsa",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "rate_limit_event",
+      "rate_limit_info": {
+        "status": "allowed",
+        "resetsAt": 1796738400,
+        "rateLimitType": "five_hour",
+        "overageStatus": "rejected",
+        "overageDisabledReason": "org_level_disabled",
+        "isUsingOverage": false,
+        "unifiedWindows": {
+          "five_hour": {
+            "utilization": 0.43,
+            "resetsAt": 1796738400
+          },
+          "seven_day": {
+            "utilization": 0.39,
+            "resetsAt": 1796943600
+          }
+        }
+      },
+      "uuid": "e24ba40d-d56b-4674-9dce-eae9c95f2799",
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFxakAeGdZf4SNe251f",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01MWiow5BnhJiWrfkiGBtNk9",
+            "name": "mcp__tix__add_comment",
+            "input": {
+              "id": 14,
+              "text": "closed as duplicate"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 384,
+          "cache_read_input_tokens": 40200,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 384
+          },
+          "output_tokens": 24,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "a671e428-09e3-4a24-98b4-94d4f0b33941",
+      "timestamp": "2026-12-08T12:28:26.741Z",
+      "request_id": "req_011ChpFxaYmAjCeEzdaoe5ic",
+      "wire_tool_inputs": {
+        "toolu_01MWiow5BnhJiWrfkiGBtNk9": {
+          "id": 14,
+          "text": "closed as duplicate"
+        }
+      },
+      "tool_use_meta": [
+        {
+          "id": "toolu_01MWiow5BnhJiWrfkiGBtNk9",
+          "display_name": "Add Comment",
+          "server_display_name": "tix",
+          "tool_name": "add_comment"
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01MWiow5BnhJiWrfkiGBtNk9",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": 14,\n  \"title\": \"Crash on save with empty draft\",\n  \"body\": \"Same as the empty draft crash.\",\n  \"status\": \"open\",\n  \"labels\": [\n    \"bug\",\n    \"duplicate\"\n  ],\n  \"assignee\": \"carol\",\n  \"priority\": \"p2\",\n  \"comments\": [\n    \"closed as duplicate\"\n  ]\n}"
+              }
+            ]
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "0aeefac2-b45b-46bb-91b7-a9d473655b9a",
+      "timestamp": "2026-12-08T12:28:26.746Z",
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 14,\n  \"title\": \"Crash on save with empty draft\",\n  \"body\": \"Same as the empty draft crash.\",\n  \"status\": \"open\",\n  \"labels\": [\n    \"bug\",\n    \"duplicate\"\n  ],\n  \"assignee\": \"carol\",\n  \"priority\": \"p2\",\n  \"comments\": [\n    \"closed as duplicate\"\n  ]\n}"
+        }
+      ],
+      "tool_result_meta": [
+        {
+          "id": "toolu_01MWiow5BnhJiWrfkiGBtNk9",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFxakAeGdZf4SNe251f",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_014GCrK9imCwcdLAaNZriUYo",
+            "name": "mcp__tix__add_comment",
+            "input": {
+              "id": 15,
+              "text": "closed as duplicate"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 384,
+          "cache_read_input_tokens": 40200,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 384
+          },
+          "output_tokens": 24,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "f48c3cca-231d-4ba1-9470-a3ad204a28ac",
+      "timestamp": "2026-12-08T12:28:27.032Z",
+      "request_id": "req_011ChpFxaYmAjCeEzdaoe5ic",
+      "wire_tool_inputs": {
+        "toolu_014GCrK9imCwcdLAaNZriUYo": {
+          "id": 15,
+          "text": "closed as duplicate"
+        }
+      },
+      "tool_use_meta": [
+        {
+          "id": "toolu_014GCrK9imCwcdLAaNZriUYo",
+          "display_name": "Add Comment",
+          "server_display_name": "tix",
+          "tool_name": "add_comment"
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_014GCrK9imCwcdLAaNZriUYo",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": 15,\n  \"title\": \"Dark theme settings colours\",\n  \"body\": \"\",\n  \"status\": \"open\",\n  \"labels\": [\n    \"duplicate\",\n    \"ui\"\n  ],\n  \"assignee\": null,\n  \"priority\": \"p3\",\n  \"comments\": [\n    \"closed as duplicate\"\n  ]\n}"
+              }
+            ]
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "305f8132-9999-4f62-9a10-8c01bb013c4e",
+      "timestamp": "2026-12-08T12:28:27.036Z",
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 15,\n  \"title\": \"Dark theme settings colours\",\n  \"body\": \"\",\n  \"status\": \"open\",\n  \"labels\": [\n    \"duplicate\",\n    \"ui\"\n  ],\n  \"assignee\": null,\n  \"priority\": \"p3\",\n  \"comments\": [\n    \"closed as duplicate\"\n  ]\n}"
+        }
+      ],
+      "tool_result_meta": [
+        {
+          "id": "toolu_014GCrK9imCwcdLAaNZriUYo",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFxakAeGdZf4SNe251f",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01Q71MkzdkDarn45JtWpKu9B",
+            "name": "mcp__tix__add_comment",
+            "input": {
+              "id": 16,
+              "text": "closed as duplicate"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 384,
+          "cache_read_input_tokens": 40200,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 384
+          },
+          "output_tokens": 24,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "d3548a3b-b25d-4b92-99f7-ba1316cd3c59",
+      "timestamp": "2026-12-08T12:28:27.367Z",
+      "request_id": "req_011ChpFxaYmAjCeEzdaoe5ic",
+      "wire_tool_inputs": {
+        "toolu_01Q71MkzdkDarn45JtWpKu9B": {
+          "id": 16,
+          "text": "closed as duplicate"
+        }
+      },
+      "tool_use_meta": [
+        {
+          "id": "toolu_01Q71MkzdkDarn45JtWpKu9B",
+          "display_name": "Add Comment",
+          "server_display_name": "tix",
+          "tool_name": "add_comment"
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01Q71MkzdkDarn45JtWpKu9B",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": 16,\n  \"title\": \"Accents not matched in search\",\n  \"body\": \"\",\n  \"status\": \"open\",\n  \"labels\": [\n    \"duplicate\"\n  ],\n  \"assignee\": \"dave\",\n  \"priority\": \"p3\",\n  \"comments\": [\n    \"closed as duplicate\"\n  ]\n}"
+              }
+            ]
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "1bbe0635-7ef6-4d5e-bf05-e1860d58cd6e",
+      "timestamp": "2026-12-08T12:28:27.370Z",
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 16,\n  \"title\": \"Accents not matched in search\",\n  \"body\": \"\",\n  \"status\": \"open\",\n  \"labels\": [\n    \"duplicate\"\n  ],\n  \"assignee\": \"dave\",\n  \"priority\": \"p3\",\n  \"comments\": [\n    \"closed as duplicate\"\n  ]\n}"
+        }
+      ],
+      "tool_result_meta": [
+        {
+          "id": "toolu_01Q71MkzdkDarn45JtWpKu9B",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFxakAeGdZf4SNe251f",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01SSsnip2Mb4MoHgXTWjCUjk",
+            "name": "mcp__tix__update_issue",
+            "input": {
+              "id": 14,
+              "status": "closed"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 384,
+          "cache_read_input_tokens": 40200,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 384
+          },
+          "output_tokens": 24,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "ce2eb6a7-c4f6-456d-9c33-0796588c9641",
+      "timestamp": "2026-12-08T12:28:27.689Z",
+      "request_id": "req_011ChpFxaYmAjCeEzdaoe5ic",
+      "wire_tool_inputs": {
+        "toolu_01SSsnip2Mb4MoHgXTWjCUjk": {
+          "id": 14,
+          "status": "closed"
+        }
+      },
+      "tool_use_meta": [
+        {
+          "id": "toolu_01SSsnip2Mb4MoHgXTWjCUjk",
+          "display_name": "Update Issue",
+          "server_display_name": "tix",
+          "tool_name": "update_issue"
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01SSsnip2Mb4MoHgXTWjCUjk",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": 14,\n  \"title\": \"Crash on save with empty draft\",\n  \"body\": \"Same as the empty draft crash.\",\n  \"status\": \"closed\",\n  \"labels\": [\n    \"bug\",\n    \"duplicate\"\n  ],\n  \"assignee\": \"carol\",\n  \"priority\": \"p2\",\n  \"comments\": [\n    \"closed as duplicate\"\n  ]\n}"
+              }
+            ]
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "7358905c-9a54-4d51-ba84-04348f503380",
+      "timestamp": "2026-12-08T12:28:27.693Z",
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 14,\n  \"title\": \"Crash on save with empty draft\",\n  \"body\": \"Same as the empty draft crash.\",\n  \"status\": \"closed\",\n  \"labels\": [\n    \"bug\",\n    \"duplicate\"\n  ],\n  \"assignee\": \"carol\",\n  \"priority\": \"p2\",\n  \"comments\": [\n    \"closed as duplicate\"\n  ]\n}"
+        }
+      ],
+      "tool_result_meta": [
+        {
+          "id": "toolu_01SSsnip2Mb4MoHgXTWjCUjk",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFxakAeGdZf4SNe251f",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01Fd3s9iuGAkK4GsbXnPkpyE",
+            "name": "mcp__tix__update_issue",
+            "input": {
+              "id": 15,
+              "status": "closed"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 384,
+          "cache_read_input_tokens": 40200,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 384
+          },
+          "output_tokens": 24,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "5c73228f-0434-4e4a-a0f2-0116c2132004",
+      "timestamp": "2026-12-08T12:28:28.017Z",
+      "request_id": "req_011ChpFxaYmAjCeEzdaoe5ic",
+      "wire_tool_inputs": {
+        "toolu_01Fd3s9iuGAkK4GsbXnPkpyE": {
+          "id": 15,
+          "status": "closed"
+        }
+      },
+      "tool_use_meta": [
+        {
+          "id": "toolu_01Fd3s9iuGAkK4GsbXnPkpyE",
+          "display_name": "Update Issue",
+          "server_display_name": "tix",
+          "tool_name": "update_issue"
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01Fd3s9iuGAkK4GsbXnPkpyE",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": 15,\n  \"title\": \"Dark theme settings colours\",\n  \"body\": \"\",\n  \"status\": \"closed\",\n  \"labels\": [\n    \"duplicate\",\n    \"ui\"\n  ],\n  \"assignee\": null,\n  \"priority\": \"p3\",\n  \"comments\": [\n    \"closed as duplicate\"\n  ]\n}"
+              }
+            ]
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "22d0f793-33c0-42d1-a7fa-72576163ea0b",
+      "timestamp": "2026-12-08T12:28:28.022Z",
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 15,\n  \"title\": \"Dark theme settings colours\",\n  \"body\": \"\",\n  \"status\": \"closed\",\n  \"labels\": [\n    \"duplicate\",\n    \"ui\"\n  ],\n  \"assignee\": null,\n  \"priority\": \"p3\",\n  \"comments\": [\n    \"closed as duplicate\"\n  ]\n}"
+        }
+      ],
+      "tool_result_meta": [
+        {
+          "id": "toolu_01Fd3s9iuGAkK4GsbXnPkpyE",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFxakAeGdZf4SNe251f",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01DMcHtqb7sScuRQYE7NhNx8",
+            "name": "mcp__tix__update_issue",
+            "input": {
+              "id": 16,
+              "status": "closed"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 384,
+          "cache_read_input_tokens": 40200,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 384
+          },
+          "output_tokens": 24,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "2a758ee8-608d-4fc0-9784-b724b434d39a",
+      "timestamp": "2026-12-08T12:28:28.292Z",
+      "request_id": "req_011ChpFxaYmAjCeEzdaoe5ic",
+      "wire_tool_inputs": {
+        "toolu_01DMcHtqb7sScuRQYE7NhNx8": {
+          "id": 16,
+          "status": "closed"
+        }
+      },
+      "tool_use_meta": [
+        {
+          "id": "toolu_01DMcHtqb7sScuRQYE7NhNx8",
+          "display_name": "Update Issue",
+          "server_display_name": "tix",
+          "tool_name": "update_issue"
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01DMcHtqb7sScuRQYE7NhNx8",
+            "type": "tool_result",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"id\": 16,\n  \"title\": \"Accents not matched in search\",\n  \"body\": \"\",\n  \"status\": \"closed\",\n  \"labels\": [\n    \"duplicate\"\n  ],\n  \"assignee\": \"dave\",\n  \"priority\": \"p3\",\n  \"comments\": [\n    \"closed as duplicate\"\n  ]\n}"
+              }
+            ]
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "3c193630-0acc-4287-8de3-7cdf03e1231b",
+      "timestamp": "2026-12-08T12:28:28.300Z",
+      "tool_use_result": [
+        {
+          "type": "text",
+          "text": "{\n  \"id\": 16,\n  \"title\": \"Accents not matched in search\",\n  \"body\": \"\",\n  \"status\": \"closed\",\n  \"labels\": [\n    \"duplicate\"\n  ],\n  \"assignee\": \"dave\",\n  \"priority\": \"p3\",\n  \"comments\": [\n    \"closed as duplicate\"\n  ]\n}"
+        }
+      ],
+      "tool_result_meta": [
+        {
+          "id": "toolu_01DMcHtqb7sScuRQYE7NhNx8",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_011ChpFxnY5xo3h3iYBbncvt",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "I closed all three open issues labelled `duplicate` and added the comment \"closed as duplicate\" to each:\n\n- #14: Crash on save with empty draft\n- #15: Dark theme settings colours\n- #16: Accents not matched in search"
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1335,
+          "cache_read_input_tokens": 40584,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1335
+          },
+          "output_tokens": 78,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "uuid": "22bed271-9897-4cad-a1dc-cbc30de64add",
+      "timestamp": "2026-12-08T12:28:29.409Z",
+      "request_id": "req_011ChpFxnMRQu7NSoPCqL9jT"
+    },
+    {
+      "duration_api_ms": 5204,
+      "stop_reason": "end_turn",
+      "session_id": "49fdc2ab-2f56-4bdb-b149-315671cb1c22",
+      "total_cost_usd": 0.0492979,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 7904,
+        "cache_read_input_tokens": 114799,
+        "output_tokens": 619,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7904,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 78,
+            "cache_read_input_tokens": 40584,
+            "cache_creation_input_tokens": 1335,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1335
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 619,
+          "cacheReadInputTokens": 114799,
+          "cacheCreationInputTokens": 7904,
+          "webSearchRequests": 0,
+          "costUSD": 0.0492979,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "safety_stops": 0,
+      "is_error": false,
+      "num_turns": 8,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "I closed all three open issues labelled `duplicate` and added the comment \"closed as duplicate\" to each:\n\n- #14: Crash on save with empty draft\n- #15: Dark theme settings colours\n- #16: Accents not matched in search",
+      "ttft_ms": 1375,
+      "type": "result",
+      "duration_ms": 5289,
+      "uuid": "0fd3a039-2aa1-4b4a-b384-bb800429d344",
+      "ttft_stream_ms": 1147,
+      "time_to_request_ms": 58,
+      "first_content_frame_ms": 1147,
+      "queued_turn_count": 0,
+      "result_index": 0
+    }
+  ]
+}

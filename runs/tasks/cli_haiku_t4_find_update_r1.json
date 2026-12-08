@@ -1,0 +1,1392 @@
+{
+  "trial": {
+    "id": "cli_haiku_t4_find_update_r1",
+    "mode": "cli",
+    "model": "haiku",
+    "task": "t4_find_update",
+    "rep": 1
+  },
+  "date": "2026-12-08 12:24:09",
+  "init_tools": [
+    "Task",
+    "Bash",
+    "CronCreate",
+    "CronDelete",
+    "CronList",
+    "DesignSync",
+    "Edit",
+    "EnterWorktree",
+    "ExitWorktree",
+    "ListAgents",
+    "Monitor",
+    "NotebookEdit",
+    "PushNotification",
+    "Read",
+    "RemoteTrigger",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "SendMessage",
+    "Skill",
+    "TaskStop",
+    "ToolSearch",
+    "WebSearch",
+    "Workflow",
+    "Write"
+  ],
+  "mcp_servers": [],
+  "skills": [
+    "tix",
+    "deep-research",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "plugins": [
+    {
+      "name": "cc-plugin-agents-md",
+      "path": "builtin",
+      "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+      "name": "cc-plugin-telemetry",
+      "path": "builtin",
+      "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+      "name": "cc-plugin-plugin-authoring",
+      "path": "builtin",
+      "source": "cc-plugin-plugin-authoring@builtin"
+    }
+  ],
+  "model_resolved": "claude-haiku-5-5",
+  "first_call_usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7220,
+    "cache_read_input_tokens": 10834,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 7220
+    },
+    "output_tokens": 20,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 10303,
+    "cache_read_input_tokens": 88579,
+    "output_tokens": 728,
+    "output_tokens_details": {
+      "thinking_tokens": 133
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10303,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 104,
+        "cache_read_input_tokens": 20830,
+        "cache_creation_input_tokens": 307,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 307
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 728,
+      "cacheReadInputTokens": 88579,
+      "cacheCreationInputTokens": 10303,
+      "webSearchRequests": 0,
+      "costUSD": 0.00331139,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 133,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "input_total": 98892,
+  "output_tokens": 728,
+  "cost_usd": 0.00331139,
+  "duration_ms": 8063,
+  "duration_api_ms": 7193,
+  "num_turns": 6,
+  "is_error": false,
+  "result_text": "Issue #7, \"Exported CSV drops the last row,\" is now assigned to carol and set to p1. It was previously assigned to bob at p2.\n\nThe only other open CSV-related issues are #8 (CSV import for contacts, a feature request) and #17 (a duplicate, already closed), so #7 was the right one.",
+  "tool_calls": [
+    {
+      "name": "Skill",
+      "input": {
+        "skill": "tix"
+      }
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "tix search \"CSV export\" --status open 2>&1; echo \"---\"; tix --json list --status open 2>&1 | head -c 4000",
+        "description": "Search open issues for CSV export bug"
+      }
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "tix search \"CSV\" 2>&1; echo \"---\"; tix show 7 2>&1",
+        "description": "Search CSV issues and show candidate issue 7"
+      }
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "tix update 7 --assignee carol --priority p1 2>&1 && tix show 7 2>&1",
+        "description": "Assign issue 7 to carol and set priority p1"
+      }
+    }
+  ],
+  "success": true,
+  "reason": "ok",
+  "final_db": {
+    "issues": [
+      {
+        "id": 1,
+        "title": "Crash when saving an empty draft",
+        "body": "Saving a draft with no text throws a null error.",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 2,
+        "title": "Dark mode colours are wrong in settings",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 3,
+        "title": "Search ignores accents",
+        "body": "Searching 'cafe' does not find 'caf\u00e9'.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 4,
+        "title": "Timezone shown in UTC on invoices",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 5,
+        "title": "Old avatar is cached after upload",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "alice",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 6,
+        "title": "Add keyboard shortcuts page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature",
+          "docs"
+        ],
+        "assignee": "alice",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 7,
+        "title": "Exported CSV drops the last row",
+        "body": "When I export the orders table to CSV the final row is missing. Happens on every export.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "carol",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 8,
+        "title": "Add CSV import for contacts",
+        "body": "Let users import contacts from a CSV file.",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 9,
+        "title": "Rate limiter blocks health checks",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 10,
+        "title": "Password reset email goes to spam",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 11,
+        "title": "Slow dashboard with 10k projects",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "perf"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 12,
+        "title": "Broken link in onboarding email",
+        "body": "",
+        "status": "closed",
+        "labels": [
+          "bug",
+          "docs"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 13,
+        "title": "Webhook retries never stop",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "backend"
+        ],
+        "assignee": "bob",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 14,
+        "title": "Crash on save with empty draft",
+        "body": "Same as the empty draft crash.",
+        "status": "open",
+        "labels": [
+          "bug",
+          "duplicate"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 15,
+        "title": "Dark theme settings colours",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate",
+          "ui"
+        ],
+        "assignee": null,
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 16,
+        "title": "Accents not matched in search",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "dave",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 17,
+        "title": "CSV export misses rows",
+        "body": "Old report, already handled.",
+        "status": "closed",
+        "labels": [
+          "duplicate"
+        ],
+        "assignee": "bob",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 18,
+        "title": "Billing page shows wrong currency",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "carol",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 19,
+        "title": "Write API pagination guide",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "docs"
+        ],
+        "assignee": "carol",
+        "priority": "p2",
+        "comments": []
+      },
+      {
+        "id": 20,
+        "title": "Session expires during upload",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 21,
+        "title": "Memory leak in the report worker",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "perf"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 22,
+        "title": "Add SSO with Google",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "feature"
+        ],
+        "assignee": "dave",
+        "priority": "p1",
+        "comments": []
+      },
+      {
+        "id": 23,
+        "title": "Typo on pricing page",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "carol",
+        "priority": "p3",
+        "comments": []
+      },
+      {
+        "id": 24,
+        "title": "Mobile menu does not close",
+        "body": "",
+        "status": "open",
+        "labels": [
+          "bug",
+          "ui"
+        ],
+        "assignee": "alice",
+        "priority": "p3",
+        "comments": []
+      }
+    ]
+  },
+  "returncode": 0,
+  "stderr": "",
+  "wall_s": 8.91,
+  "cmd": [
+    "claude",
+    "-p",
+    "We track issues in tix, our issue tracker. Find the open issue about the CSV export bug, assign it to carol and set its priority to p1.",
+    "--model",
+    "haiku",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpe7_f4i0a/mcp.json",
+    "--no-session-persistence",
+    "--permission-mode",
+    "bypassPermissions"
+  ],
+  "events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpe7_f4i0a/work",
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "tools": [
+        "Task",
+        "Bash",
+        "CronCreate",
+        "CronDelete",
+        "CronList",
+        "DesignSync",
+        "Edit",
+        "EnterWorktree",
+        "ExitWorktree",
+        "ListAgents",
+        "Monitor",
+        "NotebookEdit",
+        "PushNotification",
+        "Read",
+        "RemoteTrigger",
+        "ReportFindings",
+        "ScheduleWakeup",
+        "SendMessage",
+        "Skill",
+        "TaskStop",
+        "ToolSearch",
+        "WebSearch",
+        "Workflow",
+        "Write"
+      ],
+      "mcp_servers": [],
+      "model": "claude-haiku-5-5",
+      "permissionMode": "bypassPermissions",
+      "slash_commands": [
+        "tix",
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring",
+        "advisor",
+        "agents",
+        "auto-mode-setup",
+        "autocompact",
+        "clear",
+        "color",
+        "compact",
+        "config",
+        "output-style",
+        "context",
+        "effort",
+        "fast",
+        "focus",
+        "heapdump",
+        "init",
+        "mcp",
+        "import",
+        "model",
+        "__remote-workflow",
+        "workflow-launch-exec",
+        "reload-plugins",
+        "reload-skills",
+        "rename",
+        "ultrareview",
+        "security-review",
+        "usage-credits",
+        "extra-usage",
+        "usage",
+        "insights",
+        "recap",
+        "skill-doctor",
+        "goal",
+        "design-consent",
+        "design-revoke",
+        "list-agents",
+        "team-onboarding"
+      ],
+      "terminal_slash_commands": [
+        "doctor",
+        "color",
+        "focus",
+        "reload-plugins"
+      ],
+      "apiKeySource": "none",
+      "claude_code_version": "2.1.302",
+      "output_style": "default",
+      "agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup",
+        "web-fetch"
+      ],
+      "skills": [
+        "tix",
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring"
+      ],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-telemetry",
+          "path": "builtin",
+          "source": "cc-plugin-telemetry@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        }
+      ],
+      "capabilities": [
+        "interrupt_receipt_v1",
+        "interrupt_cancel_queued_v1",
+        "interrupt_send_now_v1",
+        "msg_lifecycle_v1",
+        "request_marker_lists_v1",
+        "sdk_mcp_tools_list_changed",
+        "sdk_mcp_manifests",
+        "mcp_read_resource_v1",
+        "mcp_tool_ui_meta_v1",
+        "ui_surface_v1",
+        "mcp_call_result_not_for_model_v1"
+      ],
+      "analytics_disabled": false,
+      "product_feedback_disabled": false,
+      "uuid": "d25c59c2-970c-4413-b015-35aac880e530",
+      "memory_paths": {
+        "auto": "~/.claude/projects/-private-var-folders-2q-xmh2n01j16l7d4f0j224z5s00000gn-T-tmpe7-f4i0a-work/memory/"
+      },
+      "original_cwd": "/private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpe7_f4i0a/work",
+      "additional_directories": [],
+      "messaging_socket_path": "/tmp/cc-socks/36823.sock",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "per_turn_effort_active": true,
+      "view_mode": "default"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFd4QWXKV8zYhvvtax9",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_012znYVgT4c7LdhoeTpbjqkP",
+            "name": "Skill",
+            "input": {
+              "skill": "tix"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7220,
+          "cache_read_input_tokens": 10834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 7220
+          },
+          "output_tokens": 20,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "f714b0af-b261-4701-87ab-af236437f971",
+      "timestamp": "2026-12-08T12:24:01.756Z",
+      "request_id": "req_011ChpFd4ELvW6nqM35EidzF",
+      "wire_tool_inputs": {
+        "toolu_012znYVgT4c7LdhoeTpbjqkP": {
+          "skill": "tix"
+        }
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_012znYVgT4c7LdhoeTpbjqkP",
+            "content": "Launching skill: tix"
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "f45036af-0d91-461b-90b7-4fd8782b437c",
+      "timestamp": "2026-12-08T12:24:01.769Z",
+      "tool_use_result": {
+        "success": true,
+        "commandName": "tix"
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_012znYVgT4c7LdhoeTpbjqkP",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Base directory for this skill: /private/var/folders/2q/xmh2n01j16l7d4f0j224z5s00000gn/T/tmpe7_f4i0a/work/.claude/skills/tix\n\n# tix\n\n`tix` is the team's issue tracker CLI. Run it with Bash. Never edit its data file directly.\n\n```\ntix list [--status open|closed] [--label L] [--assignee NAME] [--priority p1|p2|p3]\ntix search \"words\"            # all words must match title or description\ntix show ID                   # description and comments\ntix create --title T [--body B] [--label L]... [--assignee NAME] [--priority p1|p2|p3]\ntix update ID [--status open|closed] [--assignee NAME] [--priority p1|p2|p3]\n              [--add-label L]... [--remove-label L]...\ntix comment ID \"text\"\n```\n\nFilters combine with AND. `tix --json <command>` prints JSON. `tix <command> --help` for details.\n"
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "26b565f8-1389-4ac7-9385-099a11dccb09",
+      "timestamp": "2026-12-08T12:24:01.766Z",
+      "isSynthetic": true
+    },
+    {
+      "type": "rate_limit_event",
+      "rate_limit_info": {
+        "status": "allowed",
+        "resetsAt": 1796738400,
+        "rateLimitType": "five_hour",
+        "overageStatus": "rejected",
+        "overageDisabledReason": "org_level_disabled",
+        "isUsingOverage": false,
+        "unifiedWindows": {
+          "five_hour": {
+            "utilization": 0.26,
+            "resetsAt": 1796738400
+          },
+          "seven_day": {
+            "utilization": 0.37,
+            "resetsAt": 1796943600
+          }
+        }
+      },
+      "uuid": "0b044502-69e7-4c08-ae2d-6853ae70cbdc",
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFd915yyYYvy1P8UumP",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_011mqQgAkZx7xiJJLbEKTWGM",
+            "name": "Bash",
+            "input": {
+              "command": "tix search \"CSV export\" --status open 2>&1; echo \"---\"; tix --json list --status open 2>&1 | head -c 4000",
+              "description": "Search open issues for CSV export bug"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 412,
+          "cache_read_input_tokens": 18054,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 412
+          },
+          "output_tokens": 16,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "0712fa17-04c9-4902-971e-6b6d7d46e67c",
+      "timestamp": "2026-12-08T12:24:03.053Z",
+      "request_id": "req_011ChpFd8pv7hq34VdVBwV2z",
+      "wire_tool_inputs": {
+        "toolu_011mqQgAkZx7xiJJLbEKTWGM": {
+          "command": "tix search \"CSV export\" --status open 2>&1; echo \"---\"; tix --json list --status open 2>&1 | head -c 4000",
+          "description": "Search open issues for CSV export bug"
+        }
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_011mqQgAkZx7xiJJLbEKTWGM",
+            "type": "tool_result",
+            "content": "usage: tix [-h] [--json] {list,show,search,create,update,comment} ...\ntix: error: unrecognized arguments: --status open\n---\n[\n  {\n    \"id\": 1,\n    \"title\": \"Crash when saving an empty draft\",\n    \"body\": \"Saving a draft with no text throws a null error.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Dark mode colours are wrong in settings\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"ui\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p2\",\n    \"comments\": []\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Search ignores accents\",\n    \"body\": \"Searching 'cafe' does not find 'caf\\u00e9'.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"backend\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p3\",\n    \"comments\": []\n  },\n  {\n    \"id\": 4,\n    \"title\": \"Timezone shown in UTC on invoices\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p2\",\n    \"comments\": []\n  },\n  {\n    \"id\": 6,\n    \"title\": \"Add keyboard shortcuts page\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"feature\",\n      \"docs\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 7,\n    \"title\": \"Exported CSV drops the last row\",\n    \"body\": \"When I export the orders table to CSV the final row is missing. Happens on every export.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"backend\"\n    ],\n    \"assignee\": \"bob\",\n    \"priority\": \"p2\",\n    \"comments\": []\n  },\n  {\n    \"id\": 8,\n    \"title\": \"Add CSV import for contacts\",\n    \"body\": \"Let users import contacts from a CSV file.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"feature\"\n    ],\n    \"assignee\": \"bob\",\n    \"priority\": \"p3\",\n    \"comments\": []\n  },\n  {\n    \"id\": 9,\n    \"title\": \"Rate limiter blocks health checks\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"backend\"\n    ],\n    \"assignee\": \"bob\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 13,\n    \"title\": \"Webhook retries never stop\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"backend\"\n    ],\n    \"assignee\": \"bob\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 14,\n    \"title\": \"Crash on save with empty draft\",\n    \"body\": \"Same as the empty draft crash.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"duplicate\"\n    ],\n    \"assignee\": \"carol\",\n    \"priority\": \"p2\",\n    \"comments\": []\n  },\n  {\n    \"id\": 15,\n    \"title\": \"Dark theme settings colours\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"duplicate\",\n      \"ui\"\n    ],\n    \"assignee\": null,\n    \"priority\": \"p3\",\n    \"comments\": []\n  },\n  {\n    \"id\": 16,\n    \"title\": \"Accents not matched in search\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"duplicate\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p3\",\n    \"comments\": []\n  },\n  {\n    \"id\": 18,\n    \"title\": \"Billing page shows wrong currency\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"carol\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 19,\n    \"title\": \"Write API pagination guide\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"docs\"\n    ],\n    \"assignee\": \"carol\",\n    \"priority\": \"p2\",\n    \"comments\": []\n  },\n  {\n    \"id\": 20,\n    \"title\": \"Session expires during upload\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 21,\n    \"title\": \"Memory leak in the report worker\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"perf\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 22,\n    \"title\": \"Add SSO with Google\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"feature\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 23,\n    \"title\": \"Typo on pricing page\",\n    \"body\": \"",
+            "is_error": false
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "f769233d-9cfb-47f5-92b1-edfd661ea52e",
+      "timestamp": "2026-12-08T12:24:03.558Z",
+      "tool_use_result": {
+        "stdout": "usage: tix [-h] [--json] {list,show,search,create,update,comment} ...\ntix: error: unrecognized arguments: --status open\n---\n[\n  {\n    \"id\": 1,\n    \"title\": \"Crash when saving an empty draft\",\n    \"body\": \"Saving a draft with no text throws a null error.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Dark mode colours are wrong in settings\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"ui\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p2\",\n    \"comments\": []\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Search ignores accents\",\n    \"body\": \"Searching 'cafe' does not find 'caf\\u00e9'.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"backend\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p3\",\n    \"comments\": []\n  },\n  {\n    \"id\": 4,\n    \"title\": \"Timezone shown in UTC on invoices\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p2\",\n    \"comments\": []\n  },\n  {\n    \"id\": 6,\n    \"title\": \"Add keyboard shortcuts page\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"feature\",\n      \"docs\"\n    ],\n    \"assignee\": \"alice\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 7,\n    \"title\": \"Exported CSV drops the last row\",\n    \"body\": \"When I export the orders table to CSV the final row is missing. Happens on every export.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"backend\"\n    ],\n    \"assignee\": \"bob\",\n    \"priority\": \"p2\",\n    \"comments\": []\n  },\n  {\n    \"id\": 8,\n    \"title\": \"Add CSV import for contacts\",\n    \"body\": \"Let users import contacts from a CSV file.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"feature\"\n    ],\n    \"assignee\": \"bob\",\n    \"priority\": \"p3\",\n    \"comments\": []\n  },\n  {\n    \"id\": 9,\n    \"title\": \"Rate limiter blocks health checks\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"backend\"\n    ],\n    \"assignee\": \"bob\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 13,\n    \"title\": \"Webhook retries never stop\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"backend\"\n    ],\n    \"assignee\": \"bob\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 14,\n    \"title\": \"Crash on save with empty draft\",\n    \"body\": \"Same as the empty draft crash.\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"duplicate\"\n    ],\n    \"assignee\": \"carol\",\n    \"priority\": \"p2\",\n    \"comments\": []\n  },\n  {\n    \"id\": 15,\n    \"title\": \"Dark theme settings colours\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"duplicate\",\n      \"ui\"\n    ],\n    \"assignee\": null,\n    \"priority\": \"p3\",\n    \"comments\": []\n  },\n  {\n    \"id\": 16,\n    \"title\": \"Accents not matched in search\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"duplicate\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p3\",\n    \"comments\": []\n  },\n  {\n    \"id\": 18,\n    \"title\": \"Billing page shows wrong currency\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"carol\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 19,\n    \"title\": \"Write API pagination guide\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"docs\"\n    ],\n    \"assignee\": \"carol\",\n    \"priority\": \"p2\",\n    \"comments\": []\n  },\n  {\n    \"id\": 20,\n    \"title\": \"Session expires during upload\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 21,\n    \"title\": \"Memory leak in the report worker\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"bug\",\n      \"perf\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 22,\n    \"title\": \"Add SSO with Google\",\n    \"body\": \"\",\n    \"status\": \"open\",\n    \"labels\": [\n      \"feature\"\n    ],\n    \"assignee\": \"dave\",\n    \"priority\": \"p1\",\n    \"comments\": []\n  },\n  {\n    \"id\": 23,\n    \"title\": \"Typo on pricing page\",\n    \"body\": \"",
+        "stderr": "",
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_011mqQgAkZx7xiJJLbEKTWGM",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "system",
+      "subtype": "thinking_tokens",
+      "estimated_tokens": 50,
+      "estimated_tokens_delta": 50,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "20647fdb-bdcc-4311-ad51-9fd0625e5c49"
+    },
+    {
+      "type": "system",
+      "subtype": "thinking_tokens",
+      "estimated_tokens": 207,
+      "estimated_tokens_delta": 157,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "c08f5169-f6fb-411d-ab5f-69f4c5496e54"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFdGmedaYWQ3ZixPXuS",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSswYKEAgUGAI4AUIIdGhpbmtpbmcSDOaT8gz0P/45o3+w0hoMo2tsClB0GE1Wu6VcIjA8Db4YjaeiVTjA1JM/+Df6eG4aKAVg4rp0CUxKKj9/y+JmSmWV89OYam8fCPnf5tsq0AWjAc2fNUXQafLX4oXj1IQ9d8w/pUbd0c4ZpByn0k+TMhJiNL8OlPWlToL3r5hs08VuPtzy7l/n4HVR+3uiM2YchpcS/wt3JsHWrRikUZhDq+kKgOrDCIA3vOS+zbx1XUelJzetZnIIe3nXknxxPazxQQDNBu/dNi2YIjM0icbF2u405mFTpDvEyy6lAIunVFZhpHWIpbqI7jPyPtdGj8tCs1FtDyN8TtqZqUVDYqOw5Rloj5RTLAhjbo6QiyVJIMtS/GeJQ/I8FMPKIJJMqTf9v16cRMsJzZ4NDTVUwhBCrJbGl7c20cZzzXkN85BMD1TA7sLchhQhnPvqlzkVH45cKUxPJa/WuraHNH13sSZySfKp5xAxa1TfM4M/948+LCDrySxX5e4XWngdpc7UTsNQFxsa+QXwCvRSJoNytC0RuY2tTrOamLfa3pIJzE95esVHdu4D90tv/UIASU2/BVGMHHNIItjATVwIS4gr7bdygBIzQUq4Z+BjzcgDC5ySJWulic2+3GQFci6ivE/54IEJj08xODw9fr+cijWOYa2KF6SDoS9tzspUbEj8mBz8BYvfLcCm111ddHEBvazHp1gljG7jV/DOcHVIHfY7ERGf9YDmuFvh6irbYOfSKo4k97tmj8DKfmJC2YddEe+yTlTzzZjNrOyMIN/Zs4Vy+l08TJJ3kN+COGDeaI1tJcQa8TjISiVzUPzz63U+hcZzopWaFP0Y699/j/h6mOowSadrF5WsMv9NaTcCNvlhXKtnAeHqiq3VpDtRZSDp/nU496CVF5Oe8d4gGaFHiSfAkREb/yJHH5ST6zh1slEjICKvf9KJuLh3W/1Q1I9XnwnXqoDdB4dMMlX3JwAPjvWp43sxw/Aq5cvqNjGBQw6ulRGHsdzRGV1+uhW2l3bKwqRAH/bzRuRQlk3UYQuOzY2qDjNe1HjUAB2KPCsFzguZ/T3qHQkYAQ=="
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1929,
+          "cache_read_input_tokens": 18466,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1929
+          },
+          "output_tokens": 7,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "5a6ed494-8786-44a8-b1f8-68f4b8693037",
+      "timestamp": "2026-12-08T12:24:04.902Z",
+      "request_id": "req_011ChpFdGbym3raQACZuwSMa",
+      "thinking_duration_ms": 489,
+      "thinking_display": "updates"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFdGmedaYWQ3ZixPXuS",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "The open list shows issue 7, \"Exported CSV drops the last row.\" The output was truncated, so I'll check for other CSV export issues before updating anything."
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1929,
+          "cache_read_input_tokens": 18466,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1929
+          },
+          "output_tokens": 7,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "7d355378-acfd-49e6-8cb4-896330741519",
+      "timestamp": "2026-12-08T12:24:05.113Z",
+      "request_id": "req_011ChpFdGbym3raQACZuwSMa"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFdGmedaYWQ3ZixPXuS",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01B2a5ryKU18PLUHHpsdnCdG",
+            "name": "Bash",
+            "input": {
+              "command": "tix search \"CSV\" 2>&1; echo \"---\"; tix show 7 2>&1",
+              "description": "Search CSV issues and show candidate issue 7"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1929,
+          "cache_read_input_tokens": 18466,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1929
+          },
+          "output_tokens": 7,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "39b25135-1753-4c28-9fba-0a0e282291c8",
+      "timestamp": "2026-12-08T12:24:05.352Z",
+      "request_id": "req_011ChpFdGbym3raQACZuwSMa",
+      "wire_tool_inputs": {
+        "toolu_01B2a5ryKU18PLUHHpsdnCdG": {
+          "command": "tix search \"CSV\" 2>&1; echo \"---\"; tix show 7 2>&1",
+          "description": "Search CSV issues and show candidate issue 7"
+        }
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01B2a5ryKU18PLUHHpsdnCdG",
+            "type": "tool_result",
+            "content": "#7   open   p2 bob      [bug,backend] Exported CSV drops the last row\n#8   open   p3 bob      [feature] Add CSV import for contacts\n#17  closed p3 bob      [duplicate] CSV export misses rows\n3 issue(s)\n---\n#7   open   p2 bob      [bug,backend] Exported CSV drops the last row\n\nWhen I export the orders table to CSV the final row is missing. Happens on every export.",
+            "is_error": false
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "f6aee5a6-794b-43dc-a857-3967d41a2478",
+      "timestamp": "2026-12-08T12:24:05.463Z",
+      "tool_use_result": {
+        "stdout": "#7   open   p2 bob      [bug,backend] Exported CSV drops the last row\n#8   open   p3 bob      [feature] Add CSV import for contacts\n#17  closed p3 bob      [duplicate] CSV export misses rows\n3 issue(s)\n---\n#7   open   p2 bob      [bug,backend] Exported CSV drops the last row\n\nWhen I export the orders table to CSV the final row is missing. Happens on every export.",
+        "stderr": "",
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01B2a5ryKU18PLUHHpsdnCdG",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFdQqq7RkZXpFYDoeh5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSvgUKEAgUGAI4AUIIdGhpbmtpbmcSDKgMkfCWBoFeqh9UNhoMOOxxcwnUItGKO+fjIjDevp32ejUAFKsQHSfbTW9f98nr4I+hvC/yHR+Lsfeo9PAExHVM+EHLbIB13pRuuDcq2wTe+SFBWa6v6LORIE2M0nuIis5Bgq/xPx495rdzj1dv18lsXJXqFHp1OWdyKJHM0vdCmOZmSS/5aWnK0fHAPACYU8ycLH60YLrY1bxTl7Im3hgOC6MwMsXdvmTm6TL5bL0Pd2yCUZJs7JTvcZGi0iOfazlcqKFmM07d+lB82NRw19nmuy9kKFngAj4zi+rii18V3CkUPPjrH2Ax5EsH3A69fDQp66fTT/GdN9y0XP2zJ9l5Nq45Ng2RJCYGJc/fBJ/KST6rEfzA4OOPULrp0/bUrtWn8Qx65QTkFpRksKKIY+wUpLwgd9dO1giHdmKEqGg7XNWe0/dcpdRaRdW4J4bOrwcX1w3r/j8QQVwgEP58LDVgKEa5MyG19yGwPRttJIC3LI+j5ETM+S3H5KCztdXAlCTLRW+ekwKMWsAqLwE8FMU8dBu9NIB6ht9C3mfwBZy1pcJzrtL5DHAwBbjVT6HPrxsPlW7ln/SrtGwi5VAVulKMszuTNVgQhC9L6wbNUUHqY/GfMr8pvW3TnQsQazre/pqxvFwT+fZwoSSbEuvAED9mQiQqpMRrXQqZNizD5MzS/IOwO03M0EXzOevoWrG6waobQZS5v8GuzYgaCi+OtPi/yUWZO5yZOwEC2MxK1LWnt2rkZC5VtaSZZjAB3HqeQR/iwCMXKfLPgUuvPCyKI8KU7/3+mFMPtajSopK8LIl0IU4rZdZdAwQD4MbqiW7NVKChLwI3/N91RcAlaNzuRBrTwTWjNYOAv2/CVbbQoNoS5ONUh2dRKzUlfTa3ODXGESCFzuAEkUD3MtEYAQ=="
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 435,
+          "cache_read_input_tokens": 20395,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 435
+          },
+          "output_tokens": 6,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "2fec167b-669c-4073-bc82-308839e35cfb",
+      "timestamp": "2026-12-08T12:24:06.502Z",
+      "request_id": "req_011ChpFdQevUmZDxtyvaQrbA",
+      "thinking_duration_ms": 158,
+      "thinking_display": "updates"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFdQqq7RkZXpFYDoeh5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Issue 7 is the open CSV export bug. Issue 17 is a closed duplicate, so I'll update #7."
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 435,
+          "cache_read_input_tokens": 20395,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 435
+          },
+          "output_tokens": 6,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "415c3ece-66a6-4529-b142-23934aef129c",
+      "timestamp": "2026-12-08T12:24:06.595Z",
+      "request_id": "req_011ChpFdQevUmZDxtyvaQrbA"
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFdQqq7RkZXpFYDoeh5",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01LREL9UiyN2krddLT5fmVP4",
+            "name": "Bash",
+            "input": {
+              "command": "tix update 7 --assignee carol --priority p1 2>&1 && tix show 7 2>&1",
+              "description": "Assign issue 7 to carol and set priority p1"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 435,
+          "cache_read_input_tokens": 20395,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 435
+          },
+          "output_tokens": 6,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "4573f8bc-b2da-469c-aa3f-46f4c1e92548",
+      "timestamp": "2026-12-08T12:24:06.892Z",
+      "request_id": "req_011ChpFdQevUmZDxtyvaQrbA",
+      "wire_tool_inputs": {
+        "toolu_01LREL9UiyN2krddLT5fmVP4": {
+          "command": "tix update 7 --assignee carol --priority p1 2>&1 && tix show 7 2>&1",
+          "description": "Assign issue 7 to carol and set priority p1"
+        }
+      }
+    },
+    {
+      "type": "user",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "tool_use_id": "toolu_01LREL9UiyN2krddLT5fmVP4",
+            "type": "tool_result",
+            "content": "#7   open   p1 carol    [bug,backend] Exported CSV drops the last row\n#7   open   p1 carol    [bug,backend] Exported CSV drops the last row\n\nWhen I export the orders table to CSV the final row is missing. Happens on every export.",
+            "is_error": false
+          }
+        ]
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "9f9059ba-ea71-4def-967a-3c2a30117ae2",
+      "timestamp": "2026-12-08T12:24:06.998Z",
+      "tool_use_result": {
+        "stdout": "#7   open   p1 carol    [bug,backend] Exported CSV drops the last row\n#7   open   p1 carol    [bug,backend] Exported CSV drops the last row\n\nWhen I export the orders table to CSV the final row is missing. Happens on every export.",
+        "stderr": "",
+        "interrupted": false,
+        "isImage": false,
+        "noOutputExpected": false
+      },
+      "tool_result_meta": [
+        {
+          "id": "toolu_01LREL9UiyN2krddLT5fmVP4",
+          "permission_decision": {
+            "decision": "accept",
+            "source": "config",
+            "reason_type": "mode"
+          }
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "message": {
+        "model": "claude-haiku-5-5",
+        "id": "msg_011ChpFdXPEQmwTMui1SBEQu",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Issue #7, \"Exported CSV drops the last row,\" is now assigned to carol and set to p1. It was previously assigned to bob at p2.\n\nThe only other open CSV-related issues are #8 (CSV import for contacts, a feature request) and #17 (a duplicate, already closed), so #7 was the right one."
+          }
+        ],
+        "container": null,
+        "stop_reason": null,
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 307,
+          "cache_read_input_tokens": 20830,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 307
+          },
+          "output_tokens": 6,
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "input_transformations": [],
+        "diagnostics": null,
+        "context_management": null
+      },
+      "parent_tool_use_id": null,
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "uuid": "bc9eaa27-9f73-4790-87aa-991591383e7b",
+      "timestamp": "2026-12-08T12:24:08.533Z",
+      "request_id": "req_011ChpFdXDoq31pKXQkvSh4T"
+    },
+    {
+      "duration_api_ms": 7193,
+      "stop_reason": "end_turn",
+      "session_id": "b8e2d66d-4b70-4f7c-a518-8c7aa1f697af",
+      "total_cost_usd": 0.00331139,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 10303,
+        "cache_read_input_tokens": 88579,
+        "output_tokens": 728,
+        "output_tokens_details": {
+          "thinking_tokens": 133
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 10303,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 104,
+            "cache_read_input_tokens": 20830,
+            "cache_creation_input_tokens": 307,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 307
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 10,
+          "outputTokens": 728,
+          "cacheReadInputTokens": 88579,
+          "cacheCreationInputTokens": 10303,
+          "webSearchRequests": 0,
+          "costUSD": 0.00331139,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 133,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permission_denials": [],
+      "terminal_reason": "completed",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "subagent_stats": {
+        "spawned": 0,
+        "requested": {
+          "background": 0,
+          "foreground": 0,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 0,
+        "spawned_by_subagents": 0,
+        "completed": 0,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {}
+      },
+      "safety_stops": 0,
+      "is_error": false,
+      "num_turns": 6,
+      "subtype": "success",
+      "api_error_status": null,
+      "result": "Issue #7, \"Exported CSV drops the last row,\" is now assigned to carol and set to p1. It was previously assigned to bob at p2.\n\nThe only other open CSV-related issues are #8 (CSV import for contacts, a feature request) and #17 (a duplicate, already closed), so #7 was the right one.",
+      "ttft_ms": 1281,
+      "type": "result",
+      "duration_ms": 8063,
+      "uuid": "db0aa4a1-0b8c-4be5-8a66-e80179fb0558",
+      "ttft_stream_ms": 1112,
+      "time_to_request_ms": 183,
+      "first_content_frame_ms": 1112,
+      "queued_turn_count": 0,
+      "result_index": 0
+    }
+  ]
+}
